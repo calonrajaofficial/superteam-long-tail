@@ -1,0 +1,57 @@
+---
+name: Collect & Deploy
+
+# Runs the collector 2x/day (06:00 and 18:00 UTC), commits fresh snapshots,
+# rebuilds the Astro site and deploys to GitHub Pages.
+# The CoinGecko Analyst key is optional: without it the collector uses the
+# public GeckoTerminal intake. When the key is claimed, set it as the
+# COINGECKO_API_KEY repository secret and the collector switches to the
+# CoinGecko Pro base URL automatically (see scripts/coingecko.ts).
+
+on:
+  schedule:
+    - cron: "0 6,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Collect (intake + refresh + aggregate)
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: npm run collect
+      - name: Commit fresh data
+        run: |
+          git config user.name "Calon Raja"
+          git config user.email "calonrajaofficial@gmail.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "data: collector run $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push
+      - uses: actions/configure-pages@v5
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+---
