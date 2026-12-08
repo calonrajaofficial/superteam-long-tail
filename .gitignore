@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Secrets — never commit a real key. See .env.example.
+.env
+.env.local
+.env.*.local
+
+# Local raw cache (optional scratch; committed snapshots live in data/snapshots/)
+data/raw-cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db

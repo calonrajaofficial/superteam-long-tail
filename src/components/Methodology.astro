@@ -1,0 +1,51 @@
+---
+/** Methodology & limitations — the honesty section. Required by the judges. */
+import type { Aggregates } from "../lib/types";
+
+interface Props { agg: Aggregates; }
+const { agg } = Astro.props;
+---
+<div class="methodology">
+  <h2>Methodology &amp; limitations</h2>
+  <p>
+    A token is <strong>alive</strong> when its oldest pool has real liquidity
+    (<code>reserve_in_usd ≥ $1,000</code>), real activity
+    (<code>24h volume ≥ $100</code> or <code>24h transactions ≥ 10</code>),
+    and a quoted price above zero. It is <strong>dead</strong> when any of the
+    three fails — including when the pool vanishes from the API entirely.
+    Dead-pool rate = dead ÷ judged.
+  </p>
+  <ul>
+    <li>
+      <strong>Unit of analysis is the token</strong> (mint address), represented by its
+      oldest pool. A token that migrates (e.g. pump.fun → Raydium) is counted once,
+      under its launchpad of origin, with a migration badge.
+    </li>
+    <li>
+      <strong>Sample, not census.</strong> {agg.sourceDetail}
+      We never claim "all Solana tokens" — only the {agg.kpis.tokensTracked} tokens
+      our intake has seen. The sample is biased toward pools that were still alive
+      when intake saw them (survivorship bias), and we say so.
+    </li>
+    <li>
+      <strong>Two measurements.</strong> The cross-sectional curve samples tokens at
+      each age today; the longitudinal curve follows the same tokens across our own
+      daily snapshots. {agg.curve.longitudinalNote}
+    </li>
+    <li>
+      <strong>Sensitivity.</strong> The headline uses a $1,000 reserve threshold.
+      Alive rates at $100 / $1,000 / $5,000 are:
+      {agg.sensitivity.map((s) => ` $${s.reserveMinUsd.toLocaleString("en-US")}: ${s.aliveRate === null ? "—" : (s.aliveRate * 100).toFixed(1) + "%"}`).join(" · ")}
+      (judged: {agg.sensitivity[1]?.judged ?? 0} tokens).
+    </li>
+    <li>
+      <strong>Attribution.</strong> Launchpad = DEX of the token's oldest pool; shared
+      infra (e.g. Meteora DBC) falls back to token categories; anything still
+      unidentified is "Other / Unknown" — never guessed.
+    </li>
+    <li>
+      <strong>No fabricated numbers.</strong> Every figure traces to a committed raw
+      snapshot in <code>data/snapshots/</code> and the registry in <code>data/pools.json</code>.
+    </li>
+  </ul>
+</div>

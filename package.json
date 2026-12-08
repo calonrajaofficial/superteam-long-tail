@@ -1,0 +1,35 @@
+{
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "description": "Launchpad Survival Dashboard — how many Solana launchpad tokens still have real liquidity after 7 and 30 days. Long Tail Hackathon (CoinGecko x Superteam), Analytics, Data & Media track.",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "launchpad",
+    "survival",
+    "analytics"
+  ],
+  "license": "MIT",
+  "name": "long-tail-survival",
+  "private": true,
+  "scripts": {
+    "aggregate": "tsx scripts/aggregate.ts",
+    "build": "astro build",
+    "candles": "tsx scripts/candles.ts",
+    "collect": "tsx scripts/collect.ts",
+    "dev": "astro dev",
+    "enrich": "tsx scripts/enrich.ts",
+    "intake": "tsx scripts/intake-public.ts",
+    "preview": "astro preview",
+    "refresh": "tsx scripts/refresh.ts",
+    "intake:megafilter": "tsx scripts/intake-megafilter.ts"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

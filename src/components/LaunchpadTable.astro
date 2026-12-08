@@ -1,0 +1,39 @@
+---
+import { formatInt, formatPct, formatUsd } from "../lib/format";
+import { LAUNCHPAD_NAMES } from "../lib/launchpad";
+import type { LaunchpadRow } from "../lib/types";
+
+interface Props { rows: LaunchpadRow[]; }
+const { rows } = Astro.props;
+---
+<table>
+  <thead>
+    <tr>
+      <th>Launchpad</th>
+      <th class="num">Tokens born</th>
+      <th class="num">Alive 1d</th>
+      <th class="num">Alive 7d</th>
+      <th class="num">Alive 30d</th>
+      <th class="num">Dead rate</th>
+      <th class="num">Median reserve</th>
+      <th class="num">Median 24h vol</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr>
+        <td><a href={`/long-tail-survival/launchpad/${r.launchpad}/`}>{LAUNCHPAD_NAMES[r.launchpad as keyof typeof LAUNCHPAD_NAMES] ?? r.launchpad}</a></td>
+        <td class="num">{formatInt(r.tokensBorn)}</td>
+        <td class="num">{formatPct(r.alive1d)}</td>
+        <td class="num">{formatPct(r.alive7d)}</td>
+        <td class="num">{formatPct(r.alive30d)}</td>
+        <td class="num">{formatPct(r.deadRate)}</td>
+        <td class="num">{formatUsd(r.medianReserveUsd)}</td>
+        <td class="num">{formatUsd(r.medianVolumeUsdH24)}</td>
+      </tr>
+    ))}
+    {rows.length === 0 && (
+      <tr><td colspan="8">No launchpad data yet — run the collector first.</td></tr>
+    )}
+  </tbody>
+</table>

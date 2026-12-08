@@ -1,0 +1,17 @@
+---
+import { formatInt, formatPct } from "../lib/format";
+import type { CohortDayRow } from "../lib/types";
+
+interface Props { rows: CohortDayRow[]; }
+const { rows } = Astro.props;
+---
+<div class="strip">
+  {rows.map((r) => (
+    <div class="day-card">
+      <div class="d">{r.cohortDate}</div>
+      <div class="r">{formatInt(r.tokensBorn)} born · 1d {formatPct(r.alive1d)} · 7d {formatPct(r.alive7d)} · 30d {formatPct(r.alive30d)}</div>
+      <div class="bar"><span style={`width:${r.alive1d === null ? 0 : r.alive1d * 100}%`}></span></div>
+    </div>
+  ))}
+  {rows.length === 0 && <p>No cohort days yet — run the collector first.</p>}
+</div>

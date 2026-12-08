@@ -1,0 +1,152 @@
+---
+import "../../styles/global.css";
+import { loadPools, loadAllSnapshots, loadCandles } from "../../lib/data";
+import { formatUtc, formatUsd, formatInt, shortAddress, cohortDate } from "../../lib/format";
+import Attribution from "../../components/Attribution.astro";
+
+export function getStaticPaths() {
+  const pools = loadPools();
+  return pools.map((t) => ({ params: { mint: t.mint }, props: { token: t } }));
+}
+
+const { token } = Astro.props;
+const snapshots = loadAllSnapshots();
+const history = snapshots
+  .flatMap((s) => s.rows.filter((r) => r.mint === token.mint))
+  .sort((a, b) => a.date.localeCompare(b.date));
+const latest = history[history.length - 1];
+const ageDays = latest ? Math.floor(latest.ageHours / 24) : Math.floor((Date.now() - new Date(token.firstPoolCreatedAt).getTime()) / 86_400_000);
+const status = latest ? (latest.alive ? "alive" : "dead") : token.status;
+
+// Reserve sparkline (own snapshots), pure SVG.
+const W = 560, H = 120, PL = 8, PR = 8, PT = 10, PB = 8;
+const maxReserve = Math.max(...history.map((h) => h.reserveInUsd), 1);
+const pts = history.map((h, i) => {
+  const x = history.length === 1 ? W / 2 : PL + (i / (history.length - 1)) * (W - PL - PR);
+  const y = PT + (1 - h.reserveInUsd / maxReserve) * (H - PT - PB);
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+});
+const sparkPath = pts.length > 1 ? `M${pts.join(" L")}` : "";
+
+// Price candles (30d OHLCV) when the collector fetched them.
+const candleFile = loadCandles(token.mint);
+const closes = candleFile?.candles.map((c) => c[4]) ?? [];
+const minClose = closes.length ? Math.min(...closes) : 0;
+const maxClose = closes.length ? Math.max(...closes) : 1;
+const cPts = closes.map((v, i) => {
+  const x = closes.length === 1 ? W / 2 : PL + (i / (closes.length - 1)) * (W - PL - PR);
+  const y = PT + (1 - (v - minClose) / Math.max(maxClose - minClose, 1e-18)) * (H - PT - PB);
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+});
+const candlePath = cPts.length > 1 ? `M${cPts.join(" L")}` : "";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{token.symbol ?? shortAddress(token.mint)} — Launchpad Survival</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <p><a href="/long-tail-survival/">← Dashboard</a></p>
+        <h1>{token.symbol ?? "Unknown token"} {token.name && token.name !== token.symbol ? `(${token.name})` : ""}</h1>
+        <p class="lede">
+          Mint <code>{token.mint}</code> · born {formatUtc(token.firstPoolCreatedAt)} ({cohortDate(token.firstPoolCreatedAt)})
+          · launchpad <strong>{token.launchpad}</strong>
+          {token.launchpadConfidence !== "dex" ? ` (via ${token.launchpadConfidence})` : ""}
+          {token.migratedToDex ? ` · migrated → ${token.migratedToDex}` : ""}
+        </p>
+        <p>
+          <span class={`pill ${status}`}>{status.toUpperCase()}</span>
+          <span class="badge">Age {ageDays}d</span>
+          <span class="badge">Pool <a href={`https://www.geckoterminal.com/solana/pools/${token.firstPoolAddress}`} target="_blank" rel="noopener">{shortAddress(token.firstPoolAddress)}</a></span>
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Latest snapshot</h2>
+        {latest ? (
+          <table>
+            <tbody>
+              <tr><th>Date</th><td>{latest.date}</td></tr>
+              <tr><th>Reserve (liquidity)</th><td>{formatUsd(latest.reserveInUsd)}</td></tr>
+              <tr><th>24h volume</th><td>{formatUsd(latest.volumeUsdH24)}</td></tr>
+              <tr><th>24h transactions</th><td>{formatInt(latest.txH24)}</td></tr>
+              <tr><th>Price</th><td>{latest.priceUsd > 0 ? `$${latest.priceUsd}` : "—"}</td></tr>
+              <tr><th>Alive rule</th><td>reserve ≥ $1,000 AND (24h volume ≥ $100 OR 24h tx ≥ 10) AND price &gt; 0</td></tr>
+            </tbody>
+          </table>
+        ) : (
+          <p>No snapshot yet for this token.</p>
+        )}
+      </section>
+
+      <section class="panel">
+        <h2>Token metadata</h2>
+        {token.enrichedAt ? (
+          <table>
+            <tbody>
+              <tr><th>GT Score</th><td>{token.gtScore ?? "—"} / 100</td></tr>
+              <tr><th>Categories</th><td>{(token.categories ?? []).join(", ") || "—"}</td></tr>
+              <tr><th>Mint authority</th><td>{token.mintAuthority ?? "—"}</td></tr>
+              <tr><th>Freeze authority</th><td>{token.freezeAuthority ?? "—"}</td></tr>
+              <tr><th>Honeypot flag</th><td>{token.isHoneypot ?? "—"}</td></tr>
+              <tr><th>Enriched</th><td>{formatUtc(token.enrichedAt)}</td></tr>
+            </tbody>
+          </table>
+        ) : (
+          <p>Not enriched yet — the collector fetches token info for 10 tokens per run.</p>
+        )}
+      </section>
+
+      <section class="panel">
+        <h2>Price — 30 daily candles (OHLCV)</h2>
+        <p class="sub">Closing price per day. Price only — liquidity history does not exist in any API.</p>
+        {candleFile && candlePath ? (
+          <>
+            <svg class="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Closing price, 30 daily candles">
+              <path d={candlePath} fill="none" stroke="#60a5fa" stroke-width="2" />
+            </svg>
+            <p class="attr">Candles fetched {formatUtc(candleFile.fetchedAt)} · {candleFile.candles.length} days.</p>
+          </>
+        ) : (
+          <p>No candles yet — the collector fetches OHLCV for the 5 spotlight survivors each run.</p>
+        )}
+      </section>
+
+      <section class="panel">
+        <h2>Reserve over time (our snapshots)</h2>
+        <p class="sub">Liquidity is not available as history from the API — this line is our own daily snapshot series, which is why we collect it ourselves.</p>
+        {history.length > 1 && sparkPath ? (
+          <svg class="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Reserve over time">
+            <path d={sparkPath} fill="none" stroke="#34d399" stroke-width="2" />
+          </svg>
+        ) : (
+          <p>Only one snapshot so far — the line grows with each daily collector run.</p>
+        )}
+        <table>
+          <thead><tr><th>Date</th><th class="num">Age</th><th class="num">Reserve</th><th class="num">24h vol</th><th class="num">24h tx</th><th>Status</th></tr></thead>
+          <tbody>
+            {history.map((h) => (
+              <tr>
+                <td>{h.date}</td>
+                <td class="num">{Math.floor(h.ageHours / 24)}d {Math.floor(h.ageHours % 24)}h</td>
+                <td class="num">{formatUsd(h.reserveInUsd)}</td>
+                <td class="num">{formatUsd(h.volumeUsdH24)}</td>
+                <td class="num">{formatInt(h.txH24)}</td>
+                <td><span class={`pill ${h.alive ? "alive" : "dead"}`}>{h.alive ? "alive" : "dead"}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <Attribution />
+      </section>
+
+      <footer>
+        <p><a href="/long-tail-survival/">← Back to dashboard</a> · Launchpad Survival Dashboard — Long Tail Hackathon.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,298 @@
+{
+  "generatedAt": "2026-12-08T03:26:29.348Z",
+  "method": {
+    "cohorts": [
+      {
+        "name": "1d",
+        "targetDays": 1,
+        "minHours": 12,
+        "maxHours": 36
+      },
+      {
+        "name": "7d",
+        "targetDays": 7,
+        "minHours": 144,
+        "maxHours": 192
+      },
+      {
+        "name": "30d",
+        "targetDays": 30,
+        "minHours": 696,
+        "maxHours": 744
+      }
+    ],
+    "sliceHours": 6,
+    "pagesPerSliceMain": 2,
+    "pagesPerSliceControl": 1,
+    "reserveFloorUsd": 10,
+    "mainPassFilter": "reserve_in_usd_min=10, no checks (checks=good_gt_score returns ~0 pools for old cohorts — see control pass)",
+    "controlPassFilter": "reserve_in_usd_min=10, checks=good_gt_score",
+    "note": "Alive/dead evaluated locally with the $1,000 headline threshold (src/lib/survival.ts). Sort is pool_created_at_desc within each 6h slice, so each slice's pages are its youngest pools — the slice width bounds that bias to 6h."
+  },
+  "skeletonBaseline": {
+    "generatedAt": "2026-12-08T03:11:33.041Z",
+    "source": "GeckoTerminal public API (CoinGecko's onchain terminal)",
+    "kpis": {
+      "tokensTracked": 95,
+      "aliveNow": 0.6631578947368421,
+      "alive1d": 1,
+      "alive7d": 1,
+      "alive30d": 1,
+      "deadRate": 0.3368421052631579,
+      "medianDeathAgeDays": 0.0016146122685185183,
+      "snapshotsDays": 1,
+      "judgedNow": 95,
+      "judged1d": 18,
+      "judged7d": 13,
+      "judged30d": 11
+    }
+  },
+  "passes": [
+    {
+      "cohort": "1d",
+      "targetDays": 1,
+      "pass": "main",
+      "slices": 4,
+      "pagesFetched": 8,
+      "rowsFetched": 160,
+      "quoteRowsDropped": 0,
+      "distinctTokens": 160,
+      "aliveNow": 0.3125,
+      "aliveNowJudged": 160,
+      "aliveAtTarget": 0.25,
+      "aliveAtTargetJudged": 80,
+      "ageHoursMin": 12.008152222222222,
+      "ageHoursMax": 30.02843
+    },
+    {
+      "cohort": "1d",
+      "targetDays": 1,
+      "pass": "control",
+      "slices": 4,
+      "pagesFetched": 4,
+      "rowsFetched": 5,
+      "quoteRowsDropped": 0,
+      "distinctTokens": 5,
+      "aliveNow": 1,
+      "aliveNowJudged": 5,
+      "aliveAtTarget": 1,
+      "aliveAtTargetJudged": 2,
+      "ageHoursMin": 22.325374444444446,
+      "ageHoursMax": 28.550652222222222
+    },
+    {
+      "cohort": "7d",
+      "targetDays": 7,
+      "pass": "main",
+      "slices": 8,
+      "pagesFetched": 16,
+      "rowsFetched": 320,
+      "quoteRowsDropped": 0,
+      "distinctTokens": 320,
+      "aliveNow": 0.009375,
+      "aliveNowJudged": 320,
+      "aliveAtTarget": 0.01875,
+      "aliveAtTargetJudged": 160,
+      "ageHoursMin": 144.00843,
+      "ageHoursMax": 186.32315222222223
+    },
+    {
+      "cohort": "7d",
+      "targetDays": 7,
+      "pass": "control",
+      "slices": 8,
+      "pagesFetched": 8,
+      "rowsFetched": 3,
+      "quoteRowsDropped": 2,
+      "distinctTokens": 2,
+      "aliveNow": 1,
+      "aliveNowJudged": 2,
+      "aliveAtTarget": 1,
+      "aliveAtTargetJudged": 1,
+      "ageHoursMin": 153.15065222222222,
+      "ageHoursMax": 172.84370777777778
+    },
+    {
+      "cohort": "30d",
+      "targetDays": 30,
+      "pass": "main",
+      "slices": 8,
+      "pagesFetched": 16,
+      "rowsFetched": 320,
+      "quoteRowsDropped": 0,
+      "distinctTokens": 314,
+      "aliveNow": 0.08598726114649681,
+      "aliveNowJudged": 314,
+      "aliveAtTarget": 0.07792207792207792,
+      "aliveAtTargetJudged": 154,
+      "ageHoursMin": 696.0692633333333,
+      "ageHoursMax": 741.4692633333333
+    },
+    {
+      "cohort": "30d",
+      "targetDays": 30,
+      "pass": "control",
+      "slices": 8,
+      "pagesFetched": 8,
+      "rowsFetched": 0,
+      "quoteRowsDropped": 0,
+      "distinctTokens": 0,
+      "aliveNow": null,
+      "aliveNowJudged": 0,
+      "aliveAtTarget": null,
+      "aliveAtTargetJudged": 0,
+      "ageHoursMin": null,
+      "ageHoursMax": null
+    }
+  ],
+  "merge": {
+    "distinctTokensFetched": 800,
+    "added": 797,
+    "originReplaced": 0,
+    "registryTotal": 892,
+    "snapshotRowsToday": 892
+  },
+  "dashboardAfter": {
+    "generatedAt": "2026-12-08T03:27:07.381Z",
+    "source": "CoinGecko Pro API (Analyst key)",
+    "kpis": {
+      "tokensTracked": 892,
+      "aliveNow": 0.16591928251121077,
+      "alive1d": 0.09686221009549795,
+      "alive7d": 0.09053497942386832,
+      "alive30d": 0.1393939393939394,
+      "deadRate": 0.8340807174887892,
+      "medianDeathAgeDays": 7.255166064814816,
+      "snapshotsDays": 1,
+      "judgedNow": 892,
+      "judged1d": 733,
+      "judged7d": 486,
+      "judged30d": 165
+    },
+    "launchpads": [
+      {
+        "launchpad": "pump.fun",
+        "tokensBorn": 632,
+        "alive1d": 0.05263157894736842,
+        "alive7d": 0.02097902097902098,
+        "alive30d": 0.04225352112676056,
+        "deadRate": 0.8670886075949367,
+        "medianReserveUsd": 1428.3733,
+        "medianVolumeUsdH24": 0
+      },
+      {
+        "launchpad": "pumpswap",
+        "tokensBorn": 120,
+        "alive1d": 0.25471698113207547,
+        "alive7d": 0.20408163265306123,
+        "alive30d": 0.2826086956521739,
+        "deadRate": 0.6666666666666666,
+        "medianReserveUsd": 1686.6664,
+        "medianVolumeUsdH24": 0.00894675548
+      },
+      {
+        "launchpad": "other",
+        "tokensBorn": 100,
+        "alive1d": 0.07526881720430108,
+        "alive7d": 0.1111111111111111,
+        "alive30d": 0.0625,
+        "deadRate": 0.87,
+        "medianReserveUsd": 2246.6498,
+        "medianVolumeUsdH24": 0
+      },
+      {
+        "launchpad": "raydium",
+        "tokensBorn": 23,
+        "alive1d": 0.43478260869565216,
+        "alive7d": 0.43478260869565216,
+        "alive30d": 0.3333333333333333,
+        "deadRate": 0.5652173913043478,
+        "medianReserveUsd": 14030.456,
+        "medianVolumeUsdH24": 16.9254925199
+      },
+      {
+        "launchpad": "orca",
+        "tokensBorn": 10,
+        "alive1d": 0.1,
+        "alive7d": 0.1,
+        "alive30d": 0.5,
+        "deadRate": 0.9,
+        "medianReserveUsd": 616.15995,
+        "medianVolumeUsdH24": 0
+      },
+      {
+        "launchpad": "meteora",
+        "tokensBorn": 4,
+        "alive1d": 0,
+        "alive7d": 0,
+        "alive30d": 0,
+        "deadRate": 1,
+        "medianReserveUsd": 244.1617,
+        "medianVolumeUsdH24": 209.89737690095
+      },
+      {
+        "launchpad": "moonshot",
+        "tokensBorn": 3,
+        "alive1d": 0,
+        "alive7d": 0,
+        "alive30d": 0,
+        "deadRate": 1,
+        "medianReserveUsd": 4964.446,
+        "medianVolumeUsdH24": 0
+      }
+    ],
+    "curveCrossSectional": [
+      {
+        "ageDays": 0,
+        "aliveRate": 0.16591928251121077,
+        "judged": 892
+      },
+      {
+        "ageDays": 1,
+        "aliveRate": 0.09686221009549795,
+        "judged": 733
+      },
+      {
+        "ageDays": 2,
+        "aliveRate": 0.0695517774343122,
+        "judged": 647
+      },
+      {
+        "ageDays": 3,
+        "aliveRate": 0.0695517774343122,
+        "judged": 647
+      },
+      {
+        "ageDays": 5,
+        "aliveRate": 0.06811145510835913,
+        "judged": 646
+      },
+      {
+        "ageDays": 7,
+        "aliveRate": 0.09053497942386832,
+        "judged": 486
+      },
+      {
+        "ageDays": 10,
+        "aliveRate": 0.12307692307692308,
+        "judged": 325
+      },
+      {
+        "ageDays": 14,
+        "aliveRate": 0.12307692307692308,
+        "judged": 325
+      },
+      {
+        "ageDays": 21,
+        "aliveRate": 0.12307692307692308,
+        "judged": 325
+      },
+      {
+        "ageDays": 30,
+        "aliveRate": 0.1393939393939394,
+        "judged": 165
+      }
+    ]
+  },
+  "reading": "Skeleton 100% rates were survivorship bias (trending_pools sample). Megafilter window rates: 1d 25.0% (n=80), 7d 1.9% (n=160), 30d 7.8% (n=154). Dashboard rateAtAge differs because it counts all tokens aged >= T. Death is mostly activity death (7d window: 253 activity-only vs 64 liquidity failures). good_gt_score control: 1d 5 tokens, 7d 2 tokens, 30d 0 tokens — unusable as intake filter."
+}

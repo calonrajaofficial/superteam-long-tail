@@ -1,0 +1,40 @@
+---
+import { formatInt, formatPct } from "../lib/format";
+import type { Aggregates } from "../lib/types";
+
+interface Props { agg: Aggregates; }
+const { agg } = Astro.props;
+const k = agg.kpis;
+---
+<div class="kpis">
+  <div class="kpi">
+    <div class="label">Tokens tracked</div>
+    <div class="value">{formatInt(k.tokensTracked)}</div>
+    <div class="note">Solana tokens seen by our intake</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Alive now</div>
+    <div class="value">{formatPct(k.aliveNow)}</div>
+    <div class="note">of tracked tokens, latest snapshot</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Alive at 1 day</div>
+    <div class="value">{formatPct(k.alive1d)}</div>
+    <div class="note">tokens old enough to judge (≥1d) — n={formatInt(k.judged1d)}</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Alive at 7 days</div>
+    <div class="value">{formatPct(k.alive7d)}</div>
+    <div class="note">headline survival — 7d cohort, n={formatInt(k.judged7d)}</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Alive at 30 days</div>
+    <div class="value">{formatPct(k.alive30d)}</div>
+    <div class="note">headline survival — 30d cohort, n={formatInt(k.judged30d)}</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Dead-pool rate</div>
+    <div class="value">{formatPct(k.deadRate)}</div>
+    <div class="note">dead / judged, latest snapshot</div>
+  </div>
+</div>

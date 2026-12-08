@@ -1,0 +1,57 @@
+---
+/**
+ * Survival curve — pure SVG, no JS library.
+ * X: age in days (0–30). Y: % alive. Two lines:
+ *  - cross-sectional (blue): latest snapshot, bucketed by current age.
+ *  - longitudinal (green): all snapshots, bucketed by age at measurement.
+ * Points with no judgeable tokens are skipped (gap in the line).
+ */
+import type { CurvePoint } from "../lib/types";
+
+interface Props {
+  crossSectional: CurvePoint[];
+  longitudinal: CurvePoint[];
+}
+const { crossSectional, longitudinal } = Astro.props;
+
+const W = 920, H = 360, PL = 48, PR = 16, PT = 18, PB = 36;
+const X_MAX = 30;
+const x = (age: number) => PL + (age / X_MAX) * (W - PL - PR);
+const y = (rate: number) => PT + (1 - rate) * (H - PT - PB);
+
+function linePath(points: CurvePoint[]): string {
+  const pts = points.filter((p) => p.aliveRate !== null);
+  if (pts.length === 0) return "";
+  return pts.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.ageDays).toFixed(1)},${y(p.aliveRate!).toFixed(1)}`).join(" ");
+}
+const csPath = linePath(crossSectional);
+const lgPath = linePath(longitudinal);
+const gridYs = [0, 0.25, 0.5, 0.75, 1];
+---
+<svg class="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Survival curve: share of tokens alive by age in days">
+  {gridYs.map((r) => (
+    <g>
+      <line x1={PL} y1={y(r)} x2={W - PR} y2={y(r)} stroke="#263350" stroke-width="1" />
+      <text x={PL - 8} y={y(r) + 4} text-anchor="end" fill="#93a1bd" font-size="12">{Math.round(r * 100)}%</text>
+    </g>
+  ))}
+  {[0, 5, 10, 15, 20, 25, 30].map((d) => (
+    <text x={x(d)} y={H - 12} text-anchor="middle" fill="#93a1bd" font-size="12">{d}d</text>
+  ))}
+  {csPath && <path d={csPath} fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round" />}
+  {lgPath && <path d={lgPath} fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 4" />}
+  {crossSectional.filter((p) => p.aliveRate !== null).map((p) => (
+    <circle cx={x(p.ageDays)} cy={y(p.aliveRate!)} r="4" fill="#60a5fa">
+      <title>{`Age ${p.ageDays}d — cross-sectional: ${(p.aliveRate! * 100).toFixed(1)}% alive (${p.judged} judged)`}</title>
+    </circle>
+  ))}
+  {longitudinal.filter((p) => p.aliveRate !== null).map((p) => (
+    <circle cx={x(p.ageDays)} cy={y(p.aliveRate!)} r="4" fill="#34d399">
+      <title>{`Age ${p.ageDays}d — longitudinal: ${(p.aliveRate! * 100).toFixed(1)}% alive (${p.judged} judged)`}</title>
+    </circle>
+  ))}
+</svg>
+<div class="legend">
+  <span><span class="swatch" style="background:#60a5fa"></span>Cross-sectional (latest snapshot)</span>
+  <span><span class="swatch" style="background:#34d399"></span>Longitudinal (own snapshots, dashed)</span>
+</div>

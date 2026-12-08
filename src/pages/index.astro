@@ -1,0 +1,136 @@
+---
+import "../styles/global.css";
+import { loadAggregates } from "../lib/data";
+import { formatUtc, formatUsd, shortAddress } from "../lib/format";
+import KpiStrip from "../components/KpiStrip.astro";
+import SurvivalCurve from "../components/SurvivalCurve.astro";
+import LaunchpadTable from "../components/LaunchpadTable.astro";
+import CohortStrip from "../components/CohortStrip.astro";
+import Methodology from "../components/Methodology.astro";
+import Attribution from "../components/Attribution.astro";
+
+const agg = loadAggregates();
+const isSkeleton = !agg.source.includes("Pro API");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Launchpad Survival Dashboard — Solana</title>
+    <meta
+      name="description"
+      content="How many Solana launchpad tokens still have real liquidity after 7 and 30 days, per launchpad. Live survival curves from CoinGecko onchain data."
+    />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1>Launchpad Survival Dashboard</h1>
+        <p class="lede">
+          Of every token born on a Solana launchpad, how many still have real
+          liquidity after 7 and 30 days? Survival rates per launchpad, a
+          survival curve, and the tokens that just died — from live onchain data.
+        </p>
+        <p>
+          {isSkeleton ? (
+            <span class="badge warn">Skeleton — public intake, temporary sample</span>
+          ) : (
+            <span class="badge ok">Live — CoinGecko Pro intake</span>
+          )}
+          <span class="badge">Track: Analytics, Data &amp; Media</span>
+          <span class="badge">Updated {formatUtc(agg.generatedAt)}</span>
+        </p>
+        <p class="attr">Source: {agg.source}. {agg.sourceDetail}</p>
+      </header>
+
+      <section class="panel">
+        <KpiStrip agg={agg} />
+      </section>
+
+      <section class="panel">
+        <h2>Survival curve</h2>
+        <p class="sub">Share of tokens alive, by age in days. {agg.curve.longitudinalNote}</p>
+        <SurvivalCurve
+          crossSectional={agg.curve.crossSectional}
+          longitudinal={agg.curve.longitudinal}
+        />
+        <Attribution />
+      </section>
+
+      <section class="panel">
+        <h2>Survival by launchpad</h2>
+        <p class="sub">
+          One token = one row, counted under its launchpad of origin (oldest pool).
+          "—" means no token in that launchpad is old enough to judge yet.
+        </p>
+        <LaunchpadTable rows={agg.launchpads} />
+        <Attribution />
+      </section>
+
+      <section class="panel">
+        <h2>Cohorts by birth day</h2>
+        <p class="sub">Each card is one calendar day (UTC) of token births, with survival at 1 / 7 / 30 days.</p>
+        <CohortStrip rows={agg.cohortsByDay} />
+      </section>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h2>Fresh deaths</h2>
+          <p class="sub">Tokens that just died, youngest first.</p>
+          {agg.freshDeaths.length === 0 ? (
+            <p>No deaths in the latest snapshot.</p>
+          ) : (
+            <table>
+              <thead><tr><th>Token</th><th>Launchpad</th><th class="num">Age</th><th class="num">Reserve</th></tr></thead>
+              <tbody>
+                {agg.freshDeaths.map((t) => (
+                  <tr>
+                    <td><a href={`/long-tail-survival/token/${t.mint}/`}>{t.symbol ?? shortAddress(t.mint)}</a></td>
+                    <td>{t.launchpad}</td>
+                    <td class="num">{t.ageDays}d</td>
+                    <td class="num">{formatUsd(t.reserveInUsd)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+        <section class="panel">
+          <h2>Survivors spotlight</h2>
+          <p class="sub">Oldest tokens still alive, by reserve.</p>
+          {agg.survivors.length === 0 ? (
+            <p>No survivors in the latest snapshot yet.</p>
+          ) : (
+            <table>
+              <thead><tr><th>Token</th><th>Launchpad</th><th class="num">Age</th><th class="num">Reserve</th></tr></thead>
+              <tbody>
+                {agg.survivors.map((t) => (
+                  <tr>
+                    <td><a href={`/long-tail-survival/token/${t.mint}/`}>{t.symbol ?? shortAddress(t.mint)}</a></td>
+                    <td>{t.launchpad}</td>
+                    <td class="num">{t.ageDays}d</td>
+                    <td class="num">{formatUsd(t.reserveInUsd)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+      </div>
+
+      <section class="panel">
+        <Methodology agg={agg} />
+        <Attribution />
+      </section>
+
+      <footer>
+        <p>
+          Launchpad Survival Dashboard — Long Tail Hackathon (CoinGecko × Superteam),
+          Analytics, Data &amp; Media track. Built with Astro + TypeScript. Data: {agg.source}.
+          Survival scores and labels are our computation, not CoinGecko fields.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

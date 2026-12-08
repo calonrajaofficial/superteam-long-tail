@@ -1,0 +1,101 @@
+---
+import "../../styles/global.css";
+import { loadPools, loadAllSnapshots, loadAggregates } from "../../lib/data";
+import { formatInt, formatPct, formatUsd, shortAddress } from "../../lib/format";
+import { LAUNCHPAD_NAMES } from "../../lib/launchpad";
+import SurvivalCurve from "../../components/SurvivalCurve.astro";
+import Attribution from "../../components/Attribution.astro";
+
+export function getStaticPaths() {
+  const agg = loadAggregates();
+  return agg.launchpads.map((l) => ({ params: { dex: l.launchpad }, props: { row: l } }));
+}
+
+const { row } = Astro.props;
+const pools = loadPools().filter((t) => t.launchpad === row.launchpad);
+const snapshots = loadAllSnapshots();
+const poolAddresses = new Set(pools.map((t) => t.firstPoolAddress));
+const rows = snapshots.flatMap((s) => s.rows).filter((r) => poolAddresses.has(r.poolAddress));
+const latestByPool = new Map<string, (typeof rows)[number]>();
+for (const r of rows) latestByPool.set(r.poolAddress, r);
+const latest = [...latestByPool.values()];
+
+const AGE_BUCKETS = [0, 1, 2, 3, 5, 7, 10, 14, 21, 30];
+function curveFromCumulative(list: typeof rows) {
+  // Cross-sectional: at age A, every token that reached age A, judged now.
+  return AGE_BUCKETS.map((age) => {
+    const inBucket = list.filter((r) => r.ageHours >= age * 24);
+    const judged = inBucket.length;
+    const alive = inBucket.filter((r) => r.alive).length;
+    return { ageDays: age, aliveRate: judged > 0 ? alive / judged : null, judged };
+  }).filter((p) => p.judged > 0 || p.ageDays <= 1);
+}
+function curveFromExact(list: typeof rows) {
+  // Longitudinal: each snapshot row is one measurement at one exact age.
+  return AGE_BUCKETS.map((age) => {
+    const inBucket = list.filter((r) => Math.floor(r.ageHours / 24) === age);
+    const judged = inBucket.length;
+    const alive = inBucket.filter((r) => r.alive).length;
+    return { ageDays: age, aliveRate: judged > 0 ? alive / judged : null, judged };
+  }).filter((p) => p.judged > 0 || p.ageDays <= 1);
+}
+const crossSectional = curveFromCumulative(latest);
+const longitudinal = curveFromExact(rows);
+
+const displayName = LAUNCHPAD_NAMES[row.launchpad as keyof typeof LAUNCHPAD_NAMES] ?? row.launchpad;
+const tokens = pools
+  .map((t) => ({ token: t, row: latestByPool.get(t.firstPoolAddress) }))
+  .sort((a, b) => (b.row?.reserveInUsd ?? 0) - (a.row?.reserveInUsd ?? 0));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{displayName} — Launchpad Survival</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <p><a href="/long-tail-survival/">← Dashboard</a></p>
+        <h1>{displayName}</h1>
+        <p class="lede">
+          {formatInt(row.tokensBorn)} tokens born on {displayName} in our sample.
+          Alive 1d {formatPct(row.alive1d)} · 7d {formatPct(row.alive7d)} · 30d {formatPct(row.alive30d)} ·
+          dead rate {formatPct(row.deadRate)} · median reserve {formatUsd(row.medianReserveUsd)}.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Survival curve — {displayName}</h2>
+        <p class="sub">Same method as the main dashboard, restricted to tokens born on this launchpad.</p>
+        <SurvivalCurve crossSectional={crossSectional} longitudinal={longitudinal} />
+        <Attribution />
+      </section>
+
+      <section class="panel">
+        <h2>Tokens born on {displayName}</h2>
+        <table>
+          <thead><tr><th>Token</th><th>Born</th><th class="num">Age</th><th class="num">Reserve</th><th class="num">24h vol</th><th>Status</th></tr></thead>
+          <tbody>
+            {tokens.map(({ token, row: r }) => (
+              <tr>
+                <td><a href={`/long-tail-survival/token/${token.mint}/`}>{token.symbol ?? shortAddress(token.mint)}</a></td>
+                <td>{token.cohortDate}</td>
+                <td class="num">{r ? `${Math.floor(r.ageHours / 24)}d` : "—"}</td>
+                <td class="num">{r ? formatUsd(r.reserveInUsd) : "—"}</td>
+                <td class="num">{r ? formatUsd(r.volumeUsdH24) : "—"}</td>
+                <td>{r ? <span class={`pill ${r.alive ? "alive" : "dead"}`}>{r.alive ? "alive" : "dead"}</span> : <span class="pill pending">pending</span>}</td>
+              </tr>
+            ))}
+            {tokens.length === 0 && <tr><td colspan="6">No tokens recorded for this launchpad yet.</td></tr>}
+          </tbody>
+        </table>
+      </section>
+
+      <footer>
+        <p><a href="/long-tail-survival/">← Back to dashboard</a> · Launchpad Survival Dashboard — Long Tail Hackathon.</p>
+      </footer>
+    </div>
+  </body>
+</html>

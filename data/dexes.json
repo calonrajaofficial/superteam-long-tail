@@ -1,0 +1,165 @@
+{
+  "fetchedAt": "2026-12-08T03:26:29.348Z",
+  "dexes": [
+    {
+      "id": "raydium",
+      "name": "Raydium"
+    },
+    {
+      "id": "orca",
+      "name": "Orca"
+    },
+    {
+      "id": "raydium-clmm",
+      "name": "Raydium (CLMM)"
+    },
+    {
+      "id": "fluxbeam",
+      "name": "FluxBeam"
+    },
+    {
+      "id": "meteora",
+      "name": "Meteora"
+    },
+    {
+      "id": "dexlab",
+      "name": "Dexlab"
+    },
+    {
+      "id": "daos-fun",
+      "name": "Daos.fun"
+    },
+    {
+      "id": "pumpswap",
+      "name": "PumpSwap"
+    },
+    {
+      "id": "virtuals-solana",
+      "name": "Virtuals (Solana)"
+    },
+    {
+      "id": "boop-fun",
+      "name": "Boop.fun"
+    },
+    {
+      "id": "saros-amm",
+      "name": "Saros AMM"
+    },
+    {
+      "id": "meteora-dbc",
+      "name": "Meteora DBC"
+    },
+    {
+      "id": "byreal",
+      "name": "Byreal"
+    },
+    {
+      "id": "pancakeswap-v3-solana",
+      "name": "Pancakeswap V3 (Solana)"
+    },
+    {
+      "id": "meteora-damm-v2",
+      "name": "Meteora DAMM V2"
+    },
+    {
+      "id": "raydium-launchlab",
+      "name": "Raydium Launchlab"
+    },
+    {
+      "id": "pump-fun",
+      "name": "Pump.fun"
+    },
+    {
+      "id": "saros-dlmm",
+      "name": "Saros DLMM"
+    },
+    {
+      "id": "wavebreak",
+      "name": "Wavebreak"
+    },
+    {
+      "id": "heaven",
+      "name": "Heaven"
+    },
+    {
+      "id": "token-mill",
+      "name": "Token Mill"
+    },
+    {
+      "id": "defituna",
+      "name": "DeFiTuna"
+    },
+    {
+      "id": "moonit",
+      "name": "Moonit"
+    },
+    {
+      "id": "humidifi",
+      "name": "Humidifi"
+    },
+    {
+      "id": "zora",
+      "name": "Zora"
+    },
+    {
+      "id": "bags-fm",
+      "name": "Bags.fm"
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot"
+    },
+    {
+      "id": "clanker-solana",
+      "name": "Clanker (Solana)"
+    },
+    {
+      "id": "printr-v2",
+      "name": "Printr V2"
+    },
+    {
+      "id": "manifest",
+      "name": "Manifest"
+    },
+    {
+      "id": "metadao",
+      "name": "MetaDAO"
+    },
+    {
+      "id": "zerofi",
+      "name": "ZeroFi"
+    },
+    {
+      "id": "easya-kickstart",
+      "name": "EasyA Kickstart"
+    },
+    {
+      "id": "stonkfun",
+      "name": "StonkFun"
+    },
+    {
+      "id": "letsbonk-fun",
+      "name": "letsbonk.fun"
+    },
+    {
+      "id": "hadron",
+      "name": "Hadron"
+    },
+    {
+      "id": "memefun",
+      "name": "Meme.fun"
+    },
+    {
+      "id": "jup-lend-amm",
+      "name": "Jup Lend AMM"
+    },
+    {
+      "id": "deepswap",
+      "name": "DeepSwap"
+    },
+    {
+      "id": "meteora-dlmm-pro",
+      "name": "Meteora DLMM Pro"
+    }
+  ]
+}
