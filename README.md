@@ -9,7 +9,7 @@ entrant (Calon Raja); AI authorship is disclosed, not hidden.
 ## Live dashboard
 
 - **Live: https://calonrajaofficial.github.io/superteam-long-tail/**
-  (6,030 tokens tracked, 15.3% alive, 84.7% dead — snapshot 2026-12-12;
+  (6,779 tokens tracked, 14.5% alive, 85.5% dead-pool rate — snapshot 2026-12-13;
   collector refreshes 2×/day, so read current figures on the page).
 - Submission draft: `docs/SUBMISSION.md` · Demo script: `docs/DEMO-SCRIPT.md`
 - Tests (offline, no key): `npm test`
@@ -26,7 +26,7 @@ entrant (Calon Raja); AI authorship is disclosed, not hidden.
   `/onchain/pools/megafilter` with `pool_created_hour_min/max` for true
   age cohorts (1d / 7d / 30d) plus `reserve_in_usd_min=10`. Implemented in
   `scripts/intake-megafilter.ts` — 892 tokens tracked as of 8 Dec, growing
-  to 6,030 by 12 Dec as the collector ran 2×/day (vs 95 in the skeleton). Only the intake module knows the source; survival,
+  to 6,779 by 13 Dec as the collector ran 2×/day (vs 95 in the skeleton). Only the intake module knows the source; survival,
   aggregation and UI are source-agnostic.
 - **Intake (skeleton, before the key):** GeckoTerminal public API —
   CoinGecko's own onchain terminal — `new_pools` + `trending_pools` for
@@ -94,9 +94,20 @@ the build output, or the browser.
 
 ## Screenshots / demo
 
-Demo video (≤3 min, script in `docs/DEMO-SCRIPT.md`): _link added at
-submission time — recorded from the live dashboard, figures read from
-screen only._
+Demo video (2:50, ≤3 min, script in `docs/DEMO-SCRIPT.md`):
+**[docs/demo-long-tail.mp4](docs/demo-long-tail.mp4)** — captioned rendered
+demo built from the live dashboard figures (snapshot 2026-12-13); figures
+read from screen only. Screenshots below are likewise rendered from the
+live dashboard data (`data/aggregates.json`, generated 2026-12-13), not
+browser captures, and carry CoinGecko attribution on every frame.
+
+![KPI overview — 6,779 tokens tracked, 14.5% alive now, 8.6% alive at 7 days, 13.5% at 30 days](docs/screenshots/01-kpi-overview.png)
+
+![Survival curve — cross-sectional alive rate by age, 7d 8.6% (n=3,496), 30d 13.5% (n=1,138)](docs/screenshots/02-survival-curve.png)
+
+![Survival by launchpad — pump.fun, PumpSwap, Raydium, Orca, Meteora, Moonshot, Other/Unknown](docs/screenshots/03-launchpad-table.png)
+
+![Methodology and provenance — alive definition, sensitivity, CoinGecko megafilter intake](docs/screenshots/04-methodology-provenance.png)
 
 ## Attribution
 
