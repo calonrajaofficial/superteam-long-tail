@@ -232,10 +232,19 @@ export function buildAggregates(source: string, sourceDetail: string): Aggregate
     .slice(0, 5)
     .map(toSpotlight);
 
+  const observedAt = now.toISOString();
+  const intakeEndpoint = source.includes("Pro")
+    ? "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter"
+    : "GET api.geckoterminal.com/api/v2/networks/solana/new_pools";
   return {
-    generatedAt: now.toISOString(),
+    generatedAt: observedAt,
     source,
     sourceDetail,
+    citations: [
+      { metric: "tokensTracked", value: pools.length, endpoint: intakeEndpoint, observedAt },
+      { metric: "aliveNow", value: aliveNow, endpoint: "computed from data/snapshots/*.json (reserve_in_usd, volume_usd.h24, transactions.h24, base_token_price_usd)", observedAt },
+      { metric: "deadRate", value: deadRate, endpoint: "computed from data/snapshots/*.json (same fields as aliveNow)", observedAt },
+    ],
     kpis: {
       tokensTracked: pools.length,
       aliveNow,

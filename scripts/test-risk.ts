@@ -3,6 +3,7 @@
  * No network, no key. Exits non-zero on any failure.
  */
 import { diffAuthorities, holderConcentration } from "../src/lib/risk.js";
+import { isAuthError } from "./trace.js";
 
 let failures = 0;
 function check(name: string, cond: boolean) {
@@ -60,5 +61,9 @@ check("ownerless account -> unknown", holderConcentration([{ account: "a", owner
 check("observed > supply -> unknown", holderConcentration([{ account: "a", owner: "o", balance: 101 }], 100).status === "unknown");
 check("no accounts -> unknown", holderConcentration([], 100).status === "unknown");
 
+check("401 degrades", isAuthError(new Error("GET /x -> HTTP 401: no key")));
+check("403 degrades", isAuthError(new Error("HTTP 403")));
+check("429 does not degrade (retry path)", !isAuthError(new Error("HTTP 429")));
+check("500 does not degrade", !isAuthError(new Error("HTTP 500")));
 console.log(failures === 0 ? "\nALL PASS" : `\n${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

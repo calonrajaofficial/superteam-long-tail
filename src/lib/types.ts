@@ -83,6 +83,8 @@ export interface Aggregates {
   /** Where the numbers came from (honest label, shown in the UI). */
   source: string;
   sourceDetail: string;
+  /** Endpoint + value + timestamp citations for headline numbers. */
+  citations?: { metric: string; value: number | null; endpoint: string; observedAt: string }[];
   kpis: {
     tokensTracked: number;
     aliveNow: number | null;

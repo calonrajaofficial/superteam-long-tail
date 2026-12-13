@@ -1,7 +1,27 @@
 {
-  "generatedAt": "2026-12-13T02:02:17.485Z",
+  "generatedAt": "2026-12-13T02:24:49.409Z",
   "source": "CoinGecko Pro API (Analyst key)",
   "sourceDetail": "Cohorts via megafilter; status refreshed from pool detail.",
+  "citations": [
+    {
+      "metric": "tokensTracked",
+      "value": 6779,
+      "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter",
+      "observedAt": "2026-12-13T02:24:49.409Z"
+    },
+    {
+      "metric": "aliveNow",
+      "value": 0.14471160938191474,
+      "endpoint": "computed from data/snapshots/*.json (reserve_in_usd, volume_usd.h24, transactions.h24, base_token_price_usd)",
+      "observedAt": "2026-12-13T02:24:49.409Z"
+    },
+    {
+      "metric": "deadRate",
+      "value": 0.8552883906180853,
+      "endpoint": "computed from data/snapshots/*.json (same fields as aliveNow)",
+      "observedAt": "2026-12-13T02:24:49.409Z"
+    }
+  ],
   "kpis": {
     "tokensTracked": 6779,
     "aliveNow": 0.14471160938191474,
@@ -36,12 +56,12 @@
   "launchpads": [
     {
       "launchpad": "pump.fun",
-      "tokensBorn": 5430,
-      "alive1d": 0.06902392547109888,
-      "alive7d": 0.052502050861361775,
-      "alive30d": 0.08858858858858859,
-      "deadRate": 0.8729281767955801,
-      "medianReserveUsd": 1365.46675,
+      "tokensBorn": 5439,
+      "alive1d": 0.06889264581572274,
+      "alive7d": 0.05237315875613748,
+      "alive30d": 0.0880597014925373,
+      "deadRate": 0.873138444567016,
+      "medianReserveUsd": 1365.3811,
       "medianVolumeUsdH24": 0
     },
     {
@@ -56,12 +76,12 @@
     },
     {
       "launchpad": "other",
-      "tokensBorn": 406,
-      "alive1d": 0.078125,
-      "alive7d": 0.07224334600760456,
-      "alive30d": 0.10619469026548672,
-      "deadRate": 0.8866995073891626,
-      "medianReserveUsd": 1931.529,
+      "tokensBorn": 397,
+      "alive1d": 0.08,
+      "alive7d": 0.07392996108949416,
+      "alive30d": 0.11009174311926606,
+      "deadRate": 0.8841309823677582,
+      "medianReserveUsd": 1935.4739,
       "medianVolumeUsdH24": 0
     },
     {
