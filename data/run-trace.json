@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-13T21:06:06.458Z",
+  "finishedAt": "2026-12-13T21:07:41.372Z",
+  "outcome": "ok",
+  "missingRules": [
+    "Missing/null fields are never imputed: rates over an empty judged set are null, not 0.",
+    "A pool absent from the API counts as dead (vanishing is the death signal), not missing.",
+    "Unenriched tokens (null gtScore/authorities) are excluded from authority/holder signals, shown as unknown.",
+    "On HTTP 401/403 the collector degrades to the public intake and labels the run degraded; it never relabels public data as Pro."
+  ],
+  "steps": [
+    {
+      "step": "intake-megafilter",
+      "endpoint": "GET /api/v3/onchain/pools/megafilter",
+      "status": "ok",
+      "detail": "",
+      "startedAt": "2026-12-13T21:06:06.458Z",
+      "finishedAt": "2026-12-13T21:06:28.537Z"
+    },
+    {
+      "step": "refresh",
+      "endpoint": "GET pool detail",
+      "status": "ok",
+      "detail": "",
+      "startedAt": "2026-12-13T21:06:28.537Z",
+      "finishedAt": "2026-12-13T21:06:48.749Z"
+    },
+    {
+      "step": "aggregate",
+      "endpoint": "offline: data/snapshots -> data/aggregates.json",
+      "status": "ok",
+      "detail": "",
+      "startedAt": "2026-12-13T21:06:48.749Z",
+      "finishedAt": "2026-12-13T21:06:48.810Z"
+    },
+    {
+      "step": "enrich",
+      "endpoint": "GET token info",
+      "status": "ok",
+      "detail": "",
+      "startedAt": "2026-12-13T21:06:48.810Z",
+      "finishedAt": "2026-12-13T21:07:40.443Z"
+    },
+    {
+      "step": "candles",
+      "endpoint": "GET OHLCV",
+      "status": "ok",
+      "detail": "",
+      "startedAt": "2026-12-13T21:07:40.443Z",
+      "finishedAt": "2026-12-13T21:07:41.372Z"
+    }
+  ]
+}
