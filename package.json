@@ -28,7 +28,8 @@
     "intake": "tsx scripts/intake-public.ts",
     "preview": "astro preview",
     "refresh": "tsx scripts/refresh.ts",
-    "intake:megafilter": "tsx scripts/intake-megafilter.ts"
+    "intake:megafilter": "tsx scripts/intake-megafilter.ts",
+    "test": "tsx scripts/test-risk.ts"
   },
   "type": "module",
   "version": "0.1.0"

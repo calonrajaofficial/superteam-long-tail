@@ -220,3 +220,33 @@ honour `Retry-After` with exponential backoff; keyless runs wait 15 s.
 Every number on the dashboard traces to committed raw data:
 `data/pools.json` (registry) and `data/snapshots/YYYY-MM-DD.json` (daily
 rows). Recompute with `npm run aggregate` — it needs no network and no key.
+
+## Risk signals (added 12 Dec 2026, patterns from research C4/C5)
+
+Implemented in `src/lib/risk.ts`, offline-tested by `scripts/test-risk.ts`
+(12/12 pass). Patterns only — no third-party code: the Strata MCP
+competitor has no detected licence and its paid endpoint is never called;
+the Solana hardening reference was an unmerged PR.
+
+- **Authority snapshot-diff:** mint/freeze authority is compared between
+  enrichment snapshots. Authority that *returns* after renounce
+  (`freeze_returned` / `mint_returned`) is flagged as the highest-risk
+  change. A token counts as compared only when enriched in both
+  snapshots; otherwise it is **unknown**, never assumed unchanged.
+  Coverage after the 12 Dec bulk enrich (1,000 token-info calls, 0
+  failures, inside the Analyst quota): **1,004 of 6,030 tokens enriched
+  (16.7%)**, including every still-unattributed token. Of the enriched
+  set, 713 still have both mint and freeze authority set and 291 have
+  both renounced (null). That is a biased batch — unattributed tokens
+  are enriched first — not a population rate, so no authority headline
+  is published on the dashboard yet. The collector now enriches
+  250/run (2×/day), so the registry-wide baseline completes in about
+  nine more days; the diff becomes meaningful once a second enriched
+  snapshot exists for the same tokens.
+- **Holder concentration:** aggregated per **owner**, not per token
+  account, so splitting across accounts cannot hide concentration.
+  Unobserved supply gets a conservative bound (assumed held by the
+  largest owner). Missing supply/owner data fails closed to
+  `unknown` with null scores. The top-holders endpoint is Analyst+
+  and not yet wired into the collector, so this is a tested module
+  awaiting its data leg — no holder number is published yet.

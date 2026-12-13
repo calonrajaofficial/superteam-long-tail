@@ -92,12 +92,22 @@ export function buildAggregates(source: string, sourceDetail: string): Aggregate
   const snapshots = loadAllSnapshots();
   const now = new Date();
 
-  // Latest row per pool (across all snapshot days).
-  const latestByPool = new Map<string, SnapshotRow>();
+  // Latest row per TOKEN (mint), across all snapshot days. One token =
+  // one row: a migrated token can appear under two pool addresses, and
+  // keying by pool double-counted it (5,324 judged vs 5,322 tracked on
+  // 2026-12-11). Prefer the birth-pool row; otherwise the newest row wins
+  // (snapshots are date-sorted, so later writes are fresher).
+  const firstPoolByMint = new Map(pools.map((t) => [t.mint, t.firstPoolAddress]));
+  const latestByMint = new Map<string, SnapshotRow>();
   for (const { rows } of snapshots) {
-    for (const r of rows) latestByPool.set(r.poolAddress, r);
+    for (const r of rows) {
+      const prev = latestByMint.get(r.mint);
+      const isBirth = r.poolAddress === firstPoolByMint.get(r.mint);
+      const prevIsBirth = prev?.poolAddress === firstPoolByMint.get(r.mint);
+      if (!prev || isBirth || !prevIsBirth) latestByMint.set(r.mint, r);
+    }
   }
-  const latest = [...latestByPool.values()];
+  const latest = [...latestByMint.values()];
   const poolByMint = new Map(pools.map((t) => [t.mint, t]));
 
   const aliveNow =
@@ -138,7 +148,7 @@ export function buildAggregates(source: string, sourceDetail: string): Aggregate
   // Launchpad table.
   const byLaunchpad = new Map<string, { token: TrackedToken; row: SnapshotRow | undefined }[]>();
   for (const t of pools) {
-    const row = latestByPool.get(t.firstPoolAddress);
+    const row = latestByMint.get(t.mint);
     const arr = byLaunchpad.get(t.launchpad) ?? [];
     arr.push({ token: t, row });
     byLaunchpad.set(t.launchpad, arr);
@@ -164,7 +174,7 @@ export function buildAggregates(source: string, sourceDetail: string): Aggregate
   // Cohort by birth day.
   const byDay = new Map<string, { token: TrackedToken; row: SnapshotRow | undefined }[]>();
   for (const t of pools) {
-    const row = latestByPool.get(t.firstPoolAddress);
+    const row = latestByMint.get(t.mint);
     const arr = byDay.get(t.cohortDate) ?? [];
     arr.push({ token: t, row });
     byDay.set(t.cohortDate, arr);
@@ -183,7 +193,16 @@ export function buildAggregates(source: string, sourceDetail: string): Aggregate
     });
 
   // Curves.
-  const allRows = snapshots.flatMap((s) => s.rows);
+  // Longitudinal rows deduped per (mint, snapshot date), birth pool preferred.
+  const rowByMintDate = new Map<string, SnapshotRow>();
+  for (const { rows } of snapshots) {
+    for (const r of rows) {
+      const key = `${r.mint}|${r.date}`;
+      const prev = rowByMintDate.get(key);
+      if (!prev || r.poolAddress === firstPoolByMint.get(r.mint)) rowByMintDate.set(key, r);
+    }
+  }
+  const allRows = [...rowByMintDate.values()];
   const crossSectional = curveFromRowsCumulative(latest);
   const longitudinal = curveFromRowsExact(allRows);
   const maxLongAge = longitudinal.length > 0 ? Math.max(...longitudinal.map((p) => p.ageDays)) : 0;
@@ -237,10 +256,7 @@ export function buildAggregates(source: string, sourceDetail: string): Aggregate
     curve: {
       crossSectional,
       longitudinal,
-      longitudinalNote:
-        maxLongAge < 30
-          ? `Longitudinal curve only covers ages 0–${maxLongAge}d so far — snapshots began ${snapshots[0]?.date ?? "today"}. The 30d line is cross-sectional until snapshots span 30 days.`
-          : "Longitudinal curve covers the full 0–30d range from our own snapshots.",
+      longitudinalNote: `Snapshot rows span ages 0–${maxLongAge}d, but our own snapshots cover only ${snapshots.length} day(s) since ${snapshots[0]?.date ?? "today"} — tokens entered the registry at different ages, so this is not yet a birth-to-30d follow-up of one cohort. The 30d headline is cross-sectional until snapshots span 30 days.`,
     },
     freshDeaths,
     survivors,
@@ -249,12 +265,19 @@ export function buildAggregates(source: string, sourceDetail: string): Aggregate
 
 export function runAggregate() {
   const config = { isPro: !!process.env.COINGECKO_API_KEY };
+  // Aggregate is offline: without a key in this shell, preserve the source
+  // recorded by the collector instead of relabelling Pro data as public.
+  let previous: Partial<Aggregates> = {};
+  try {
+    previous = JSON.parse(readFileSync(join(DATA, "aggregates.json"), "utf8"));
+  } catch {}
   const source = config.isPro
     ? "CoinGecko Pro API (Analyst key)"
-    : "GeckoTerminal public API (CoinGecko's onchain terminal)";
+    : previous.source ?? "GeckoTerminal public API (CoinGecko's onchain terminal)";
   const sourceDetail = config.isPro
     ? "Cohorts via megafilter; status refreshed from pool detail."
-    : "Temporary public intake until the Analyst key arrives (claim before 2026-12-12 23:59 UTC). Cohorts are defined from pool_created_at of the pools our own intake saw — a smaller, survival-biased sample. See docs/METHODOLOGY.md.";
+    : previous.sourceDetail ??
+      "Cohorts are defined from pool_created_at of the pools our own intake saw. See docs/METHODOLOGY.md.";
   const agg = buildAggregates(source, sourceDetail);
   writeFileSync(join(DATA, "aggregates.json"), JSON.stringify(agg, null, 2) + "\n");
   console.log(

@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { loadAggregates } from "../lib/data";
-import { formatUtc, formatUsd, shortAddress } from "../lib/format";
+import { formatUtc, formatUsd, formatInt, formatPct, shortAddress } from "../lib/format";
 import KpiStrip from "../components/KpiStrip.astro";
 import SurvivalCurve from "../components/SurvivalCurve.astro";
 import LaunchpadTable from "../components/LaunchpadTable.astro";
@@ -11,6 +11,8 @@ import Attribution from "../components/Attribution.astro";
 
 const agg = loadAggregates();
 const isSkeleton = !agg.source.includes("Pro API");
+const cs7 = agg.curve.crossSectional.find((p) => p.ageDays === 7);
+const cs30 = agg.curve.crossSectional.find((p) => p.ageDays === 30);
 ---
 <!doctype html>
 <html lang="en">
@@ -32,6 +34,21 @@ const isSkeleton = !agg.source.includes("Pro API");
           liquidity after 7 and 30 days? Survival rates per launchpad, a
           survival curve, and the tokens that just died — from live onchain data.
         </p>
+        <p class="answer">
+          Only <span class="alive">{formatPct(agg.kpis.aliveNow)}</span> of {formatInt(agg.kpis.tokensTracked)} tracked tokens are still alive — <span class="big">{formatPct(agg.kpis.deadRate)} are dead</span>.
+        </p>
+        <p class="integrity">
+          <strong>Read this honestly:</strong> a sample, not a census — {formatInt(agg.kpis.tokensTracked)} Solana tokens our intake has seen. Source: {agg.source}. Alive means reserve ≥ $1,000 AND (24h volume ≥ $100 OR 24h transactions ≥ 10) AND price &gt; 0. The sample is biased toward pools that were still alive when intake saw them — <a href="#methodology">see Methodology &amp; limitations</a>.
+        </p>
+        <nav aria-label="Sections">
+          <ul class="page-nav">
+            <li><a href="#curve">Survival curve</a></li>
+            <li><a href="#launchpads">By launchpad</a></li>
+            <li><a href="#cohorts">Cohorts</a></li>
+            <li><a href="#deaths">Fresh deaths &amp; survivors</a></li>
+            <li><a href="#methodology">Methodology</a></li>
+          </ul>
+        </nav>
         <p>
           {isSkeleton ? (
             <span class="badge warn">Skeleton — public intake, temporary sample</span>
@@ -48,17 +65,20 @@ const isSkeleton = !agg.source.includes("Pro API");
         <KpiStrip agg={agg} />
       </section>
 
-      <section class="panel">
+      <section class="panel" id="curve">
         <h2>Survival curve</h2>
         <p class="sub">Share of tokens alive, by age in days. {agg.curve.longitudinalNote}</p>
         <SurvivalCurve
           crossSectional={agg.curve.crossSectional}
           longitudinal={agg.curve.longitudinal}
         />
+        <p class="chart-note">
+          In words: at 7 days, <strong>{formatPct(cs7?.aliveRate)} alive (n={formatInt(cs7?.judged)})</strong>; at 30 days, <strong>{formatPct(cs30?.aliveRate)} alive (n={formatInt(cs30?.judged)})</strong> — cross-sectional, latest snapshot.
+        </p>
         <Attribution />
       </section>
 
-      <section class="panel">
+      <section class="panel" id="launchpads">
         <h2>Survival by launchpad</h2>
         <p class="sub">
           One token = one row, counted under its launchpad of origin (oldest pool).
@@ -68,19 +88,20 @@ const isSkeleton = !agg.source.includes("Pro API");
         <Attribution />
       </section>
 
-      <section class="panel">
+      <section class="panel" id="cohorts">
         <h2>Cohorts by birth day</h2>
         <p class="sub">Each card is one calendar day (UTC) of token births, with survival at 1 / 7 / 30 days.</p>
         <CohortStrip rows={agg.cohortsByDay} />
       </section>
 
-      <div class="grid-2">
+      <div class="grid-2" id="deaths">
         <section class="panel">
           <h2>Fresh deaths</h2>
           <p class="sub">Tokens that just died, youngest first.</p>
           {agg.freshDeaths.length === 0 ? (
             <p>No deaths in the latest snapshot.</p>
           ) : (
+            <div class="table-scroll">
             <table>
               <thead><tr><th>Token</th><th>Launchpad</th><th class="num">Age</th><th class="num">Reserve</th></tr></thead>
               <tbody>
@@ -94,6 +115,7 @@ const isSkeleton = !agg.source.includes("Pro API");
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
         <section class="panel">
@@ -102,6 +124,7 @@ const isSkeleton = !agg.source.includes("Pro API");
           {agg.survivors.length === 0 ? (
             <p>No survivors in the latest snapshot yet.</p>
           ) : (
+            <div class="table-scroll">
             <table>
               <thead><tr><th>Token</th><th>Launchpad</th><th class="num">Age</th><th class="num">Reserve</th></tr></thead>
               <tbody>
@@ -115,11 +138,12 @@ const isSkeleton = !agg.source.includes("Pro API");
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
       </div>
 
-      <section class="panel">
+      <section class="panel" id="methodology">
         <Methodology agg={agg} />
         <Attribution />
       </section>

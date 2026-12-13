@@ -8,6 +8,11 @@ entrant (Calon Raja); AI authorship is disclosed, not hidden.
 
 ## Live dashboard
 
+- **Live: https://calonrajaofficial.github.io/superteam-long-tail/**
+  (6,030 tokens tracked, 15.3% alive, 84.7% dead — snapshot 2026-12-12;
+  collector refreshes 2×/day, so read current figures on the page).
+- Submission draft: `docs/SUBMISSION.md` · Demo script: `docs/DEMO-SCRIPT.md`
+- Tests (offline, no key): `npm test`
 - Local dev: `npm install && npm run dev` → http://localhost:4321/long-tail-survival/
 - Static build: `npm run build` → `dist/` (works **without any API key** — it reads
   the committed JSON in `data/`).
@@ -20,8 +25,8 @@ entrant (Calon Raja); AI authorship is disclosed, not hidden.
   (`pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`), endpoint
   `/onchain/pools/megafilter` with `pool_created_hour_min/max` for true
   age cohorts (1d / 7d / 30d) plus `reserve_in_usd_min=10`. Implemented in
-  `scripts/intake-megafilter.ts` — 892 tokens tracked as of 8 Dec, vs 95
-  in the skeleton. Only the intake module knows the source; survival,
+  `scripts/intake-megafilter.ts` — 892 tokens tracked as of 8 Dec, growing
+  to 6,030 by 12 Dec as the collector ran 2×/day (vs 95 in the skeleton). Only the intake module knows the source; survival,
   aggregation and UI are source-agnostic.
 - **Intake (skeleton, before the key):** GeckoTerminal public API —
   CoinGecko's own onchain terminal — `new_pools` + `trending_pools` for
@@ -58,7 +63,7 @@ table and biases: `docs/METHODOLOGY.md` (also rendered on the dashboard).
 ## Collector
 
 ```sh
-npm run collect            # intake (megafilter with key, else public) + refresh (10 pools) + aggregate + enrich (10) + candles (5 survivors)
+npm run collect            # intake (megafilter with key, else public) + refresh (100 pools) + aggregate + enrich (250) + candles (5 survivors)
 npm run collect -- --skip-intake --refresh-limit=20 --enrich-limit=10 --skip-candles
 npm run intake             # public intake only
 npm run intake:megafilter  # megafilter intake only (requires the Analyst key)
@@ -87,9 +92,11 @@ until 31 Dec 2026). The key lives only in `.env` (gitignored) and in the
 `COINGECKO_API_KEY` GitHub Secret for Actions. It never appears in the repo,
 the build output, or the browser.
 
-## Screenshots
+## Screenshots / demo
 
-_TODO (11 Dec): 2–4 screenshots/GIFs of the dashboard go in `docs/screenshots/`._
+Demo video (≤3 min, script in `docs/DEMO-SCRIPT.md`): _link added at
+submission time — recorded from the live dashboard, figures read from
+screen only._
 
 ## Attribution
 

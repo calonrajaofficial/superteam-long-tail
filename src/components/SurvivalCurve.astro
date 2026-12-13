@@ -27,16 +27,21 @@ function linePath(points: CurvePoint[]): string {
 const csPath = linePath(crossSectional);
 const lgPath = linePath(longitudinal);
 const gridYs = [0, 0.25, 0.5, 0.75, 1];
+/** Headline ages get visible value labels (not colour alone, not hover-only). */
+const labelPoints = crossSectional.filter(
+  (p) => (p.ageDays === 7 || p.ageDays === 30) && p.aliveRate !== null,
+);
 ---
 <svg class="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Survival curve: share of tokens alive by age in days">
+  <text x="14" y={(H - PT - PB) / 2 + PT} text-anchor="middle" fill="#a8b4cc" font-size="12" transform={`rotate(-90 14 ${(H - PT - PB) / 2 + PT})`}>Share alive</text>
   {gridYs.map((r) => (
     <g>
       <line x1={PL} y1={y(r)} x2={W - PR} y2={y(r)} stroke="#263350" stroke-width="1" />
-      <text x={PL - 8} y={y(r) + 4} text-anchor="end" fill="#93a1bd" font-size="12">{Math.round(r * 100)}%</text>
+      <text x={PL - 8} y={y(r) + 4} text-anchor="end" fill="#a8b4cc" font-size="12">{Math.round(r * 100)}%</text>
     </g>
   ))}
   {[0, 5, 10, 15, 20, 25, 30].map((d) => (
-    <text x={x(d)} y={H - 12} text-anchor="middle" fill="#93a1bd" font-size="12">{d}d</text>
+    <text x={x(d)} y={H - 12} text-anchor="middle" fill="#a8b4cc" font-size="12">{d}d</text>
   ))}
   {csPath && <path d={csPath} fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round" />}
   {lgPath && <path d={lgPath} fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 4" />}
@@ -49,6 +54,9 @@ const gridYs = [0, 0.25, 0.5, 0.75, 1];
     <circle cx={x(p.ageDays)} cy={y(p.aliveRate!)} r="4" fill="#34d399">
       <title>{`Age ${p.ageDays}d — longitudinal: ${(p.aliveRate! * 100).toFixed(1)}% alive (${p.judged} judged)`}</title>
     </circle>
+  ))}
+  {labelPoints.map((p) => (
+    <text x={p.ageDays === 30 ? W - PR : x(p.ageDays)} y={y(p.aliveRate!) - 10} text-anchor={p.ageDays === 30 ? "end" : "middle"} fill="#e8edf7" font-size="13" font-weight="700">{`${(p.aliveRate! * 100).toFixed(1)}% at ${p.ageDays}d (n=${p.judged})`}</text>
   ))}
 </svg>
 <div class="legend">

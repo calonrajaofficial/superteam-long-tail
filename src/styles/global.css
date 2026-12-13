@@ -15,6 +15,19 @@
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+::selection { background: #2b4a7a; color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -23,14 +36,71 @@ body {
   line-height: 1.55;
 }
 
-a { color: var(--blue); }
-a:hover { text-decoration: underline; }
+a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 64px; }
 
 header.hero { padding: 40px 0 8px; }
-header.hero h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+header.hero h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; text-wrap: balance; }
 header.hero p.lede { color: var(--muted); margin: 0 0 16px; max-width: 72ch; }
+
+/* Headline answer: the one number a judge should carry away, computed from data. */
+.answer {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+  max-width: 72ch;
+  text-wrap: balance;
+}
+.answer .big { color: var(--red); }
+.answer .alive { color: var(--green); }
+
+/* Honesty strip: sample, source, rule, bias — one line, linked to Methodology. */
+.integrity {
+  font-size: 0.88rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+.integrity strong { color: var(--text); }
+
+/* In-page nav: the scroll journey (answer → curve → launchpads → cohorts → evidence). */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.page-nav a {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--panel);
+}
+.page-nav a:hover { border-color: var(--blue); color: var(--blue); }
+
+section.panel, .grid-2 > section.panel { scroll-margin-top: 16px; }
+
+/* Wide tables scroll horizontally on phones instead of breaking the layout. */
+.table-scroll { overflow-x: auto; }
+.table-scroll table { min-width: 640px; }
+
+.chart-note { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; }
+.chart-note strong { color: var(--text); }
 .badge {
   display: inline-block;
   font-size: 0.78rem;
@@ -102,4 +172,9 @@ svg.chart { width: 100%; height: auto; display: block; }
 .bar > span { display: block; height: 100%; background: var(--green); }
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  header.hero h1 { font-size: 1.6rem; }
+  .answer { font-size: 1.15rem; }
+  .panel { padding: 16px; }
+}

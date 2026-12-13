@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-12-12T21:49:21.760Z",
+  "generatedAt": "2026-12-13T01:32:00.628Z",
   "source": "CoinGecko Pro API (Analyst key)",
   "sourceDetail": "Cohorts via megafilter; status refreshed from pool detail.",
   "kpis": {
     "tokensTracked": 6030,
-    "aliveNow": 0.15268567639257294,
-    "alive1d": 0.0939110517274289,
-    "alive7d": 0.085965483555845,
+    "aliveNow": 0.15257048092868988,
+    "alive1d": 0.09375596715676915,
+    "alive7d": 0.08569566634082763,
     "alive30d": 0.12996031746031747,
-    "deadRate": 0.8473143236074271,
+    "deadRate": 0.8474295190713101,
     "medianDeathAgeDays": 7.000951134259259,
     "snapshotsDays": 5,
-    "judgedNow": 6032,
-    "judged1d": 5239,
-    "judged7d": 3071,
+    "judgedNow": 6030,
+    "judged1d": 5237,
+    "judged7d": 3069,
     "judged30d": 1008
   },
   "sensitivity": [
     {
       "reserveMinUsd": 100,
-      "aliveRate": 0.1903183023872679,
-      "judged": 6032
+      "aliveRate": 0.19021558872305142,
+      "judged": 6030
     },
     {
       "reserveMinUsd": 1000,
-      "aliveRate": 0.15268567639257294,
-      "judged": 6032
+      "aliveRate": 0.15257048092868988,
+      "judged": 6030
     },
     {
       "reserveMinUsd": 5000,
-      "aliveRate": 0.03332228116710875,
-      "judged": 6032
+      "aliveRate": 0.03316749585406302,
+      "judged": 6030
     }
   ],
   "launchpads": [
@@ -328,48 +328,48 @@
     "crossSectional": [
       {
         "ageDays": 0,
-        "aliveRate": 0.15268567639257294,
-        "judged": 6032
+        "aliveRate": 0.15257048092868988,
+        "judged": 6030
       },
       {
         "ageDays": 1,
-        "aliveRate": 0.0939110517274289,
-        "judged": 5239
+        "aliveRate": 0.09375596715676915,
+        "judged": 5237
       },
       {
         "ageDays": 2,
-        "aliveRate": 0.0598404255319149,
-        "judged": 4512
+        "aliveRate": 0.059645232815964525,
+        "judged": 4510
       },
       {
         "ageDays": 3,
-        "aliveRate": 0.05975122167925367,
-        "judged": 4502
+        "aliveRate": 0.059555555555555556,
+        "judged": 4500
       },
       {
         "ageDays": 5,
-        "aliveRate": 0.05980807855389422,
-        "judged": 4481
+        "aliveRate": 0.05961152042866711,
+        "judged": 4479
       },
       {
         "ageDays": 7,
-        "aliveRate": 0.085965483555845,
-        "judged": 3071
+        "aliveRate": 0.08569566634082763,
+        "judged": 3069
       },
       {
         "ageDays": 10,
-        "aliveRate": 0.13580963435867674,
-        "judged": 1723
+        "aliveRate": 0.13588850174216027,
+        "judged": 1722
       },
       {
         "ageDays": 14,
-        "aliveRate": 0.13580963435867674,
-        "judged": 1723
+        "aliveRate": 0.13588850174216027,
+        "judged": 1722
       },
       {
         "ageDays": 21,
-        "aliveRate": 0.13580963435867674,
-        "judged": 1723
+        "aliveRate": 0.13588850174216027,
+        "judged": 1722
       },
       {
         "ageDays": 30,
@@ -405,8 +405,8 @@
       },
       {
         "ageDays": 7,
-        "aliveRate": 0.02225519287833828,
-        "judged": 1348
+        "aliveRate": 0.021529324424647365,
+        "judged": 1347
       },
       {
         "ageDays": 30,
@@ -414,7 +414,7 @@
         "judged": 1004
       }
     ],
-    "longitudinalNote": "Longitudinal curve covers the full 0–30d range from our own snapshots."
+    "longitudinalNote": "Snapshot rows span ages 0–30d, but our own snapshots cover only 5 day(s) since 2026-12-08 — tokens entered the registry at different ages, so this is not yet a birth-to-30d follow-up of one cohort. The 30d headline is cross-sectional until snapshots span 30 days."
   },
   "freshDeaths": [
     {

@@ -75,6 +75,7 @@ const tokens = pools
 
       <section class="panel">
         <h2>Tokens born on {displayName}</h2>
+        <div class="table-scroll">
         <table>
           <thead><tr><th>Token</th><th>Born</th><th class="num">Age</th><th class="num">Reserve</th><th class="num">24h vol</th><th>Status</th></tr></thead>
           <tbody>
@@ -91,6 +92,7 @@ const tokens = pools
             {tokens.length === 0 && <tr><td colspan="6">No tokens recorded for this launchpad yet.</td></tr>}
           </tbody>
         </table>
+        </div>
       </section>
 
       <footer>

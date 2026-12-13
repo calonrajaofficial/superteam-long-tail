@@ -40,11 +40,11 @@ async function main() {
     console.log("Intake skipped (--skip-intake).");
   }
   await runRefresh({
-    limit: refreshLimitArg ? Number(refreshLimitArg.split("=")[1]) : 10,
+    limit: refreshLimitArg ? Number(refreshLimitArg.split("=")[1]) : 100,
   });
   runAggregate();
   await runEnrich({
-    limit: enrichLimitArg ? Number(enrichLimitArg.split("=")[1]) : 10,
+    limit: enrichLimitArg ? Number(enrichLimitArg.split("=")[1]) : 250,
   });
   if (!skipCandles) {
     await runCandles();

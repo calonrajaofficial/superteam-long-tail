@@ -6,6 +6,7 @@ import type { LaunchpadRow } from "../lib/types";
 interface Props { rows: LaunchpadRow[]; }
 const { rows } = Astro.props;
 ---
+<div class="table-scroll">
 <table>
   <thead>
     <tr>
@@ -37,3 +38,4 @@ const { rows } = Astro.props;
     )}
   </tbody>
 </table>
+</div>

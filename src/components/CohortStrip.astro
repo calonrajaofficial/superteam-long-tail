@@ -10,7 +10,7 @@ const { rows } = Astro.props;
     <div class="day-card">
       <div class="d">{r.cohortDate}</div>
       <div class="r">{formatInt(r.tokensBorn)} born · 1d {formatPct(r.alive1d)} · 7d {formatPct(r.alive7d)} · 30d {formatPct(r.alive30d)}</div>
-      <div class="bar"><span style={`width:${r.alive1d === null ? 0 : r.alive1d * 100}%`}></span></div>
+      <div class="bar" role="img" aria-label={`1-day survival for tokens born ${r.cohortDate}: ${formatPct(r.alive1d)}`} title={`1-day survival: ${formatPct(r.alive1d)}`}><span style={`width:${r.alive1d === null ? 0 : r.alive1d * 100}%`}></span></div>
     </div>
   ))}
   {rows.length === 0 && <p>No cohort days yet — run the collector first.</p>}
