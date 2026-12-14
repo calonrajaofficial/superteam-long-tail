@@ -107,7 +107,7 @@ const cs30 = agg.curve.crossSectional.find((p) => p.ageDays === 30);
               <tbody>
                 {agg.freshDeaths.map((t) => (
                   <tr>
-                    <td><a href={`/long-tail-survival/token/${t.mint}/`}>{t.symbol ?? shortAddress(t.mint)}</a></td>
+                    <td><a href={`/superteam-long-tail/token/${t.mint}/`}>{t.symbol ?? shortAddress(t.mint)}</a></td>
                     <td>{t.launchpad}</td>
                     <td class="num">{t.ageDays}d</td>
                     <td class="num">{formatUsd(t.reserveInUsd)}</td>
@@ -130,7 +130,7 @@ const cs30 = agg.curve.crossSectional.find((p) => p.ageDays === 30);
               <tbody>
                 {agg.survivors.map((t) => (
                   <tr>
-                    <td><a href={`/long-tail-survival/token/${t.mint}/`}>{t.symbol ?? shortAddress(t.mint)}</a></td>
+                    <td><a href={`/superteam-long-tail/token/${t.mint}/`}>{t.symbol ?? shortAddress(t.mint)}</a></td>
                     <td>{t.launchpad}</td>
                     <td class="num">{t.ageDays}d</td>
                     <td class="num">{formatUsd(t.reserveInUsd)}</td>

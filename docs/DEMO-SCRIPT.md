@@ -1,8 +1,9 @@
 # Demo video script — Launchpad Survival Dashboard (≤3:00)
 
-Record the live dashboard only; say only figures visible on screen.
-No key, token, or private path in any frame. Upload YouTube/Loom/X,
-viewable by anyone with the link, then link it in README + submission.
+Rendered demo built from the live dashboard figures (snapshot
+2026-12-13), labelled as rendered. No key, token, or private path in
+any frame. Final video: docs/demo-long-tail.mp4 (2:50), linked in
+README + docs/SUBMISSION.md.
 
 - 0:00–0:15 Hook: "Most Solana launchpad tokens die. We measured how
   many are still alive." Show headline answer + dead rate.

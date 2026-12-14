@@ -57,7 +57,7 @@ const tokens = pools
   <body>
     <div class="wrap">
       <header class="hero">
-        <p><a href="/long-tail-survival/">← Dashboard</a></p>
+        <p><a href="/superteam-long-tail/">← Dashboard</a></p>
         <h1>{displayName}</h1>
         <p class="lede">
           {formatInt(row.tokensBorn)} tokens born on {displayName} in our sample.
@@ -81,7 +81,7 @@ const tokens = pools
           <tbody>
             {tokens.map(({ token, row: r }) => (
               <tr>
-                <td><a href={`/long-tail-survival/token/${token.mint}/`}>{token.symbol ?? shortAddress(token.mint)}</a></td>
+                <td><a href={`/superteam-long-tail/token/${token.mint}/`}>{token.symbol ?? shortAddress(token.mint)}</a></td>
                 <td>{token.cohortDate}</td>
                 <td class="num">{r ? `${Math.floor(r.ageHours / 24)}d` : "—"}</td>
                 <td class="num">{r ? formatUsd(r.reserveInUsd) : "—"}</td>
@@ -96,7 +96,7 @@ const tokens = pools
       </section>
 
       <footer>
-        <p><a href="/long-tail-survival/">← Back to dashboard</a> · Launchpad Survival Dashboard — Long Tail Hackathon.</p>
+        <p><a href="/superteam-long-tail/">← Back to dashboard</a> · Launchpad Survival Dashboard — Long Tail Hackathon.</p>
       </footer>
     </div>
   </body>

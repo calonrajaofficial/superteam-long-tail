@@ -9,7 +9,7 @@ entrant (Calon Raja); AI authorship is disclosed, not hidden.
 ## Live dashboard
 
 - **Live: https://calonrajaofficial.github.io/superteam-long-tail/**
-  (6,779 tokens tracked, 14.5% alive, 85.5% dead-pool rate — snapshot 2026-12-13;
+  (7,421 tokens tracked, 14.2% alive, 85.8% dead-pool rate — snapshot 2026-12-13 21:06 UTC;
   collector refreshes 2×/day, so read current figures on the page).
 - **Degradation:** the dashboard makes no runtime API calls; it renders the
   last committed JSON snapshot. If a collector run fails, figures stay at
@@ -21,7 +21,7 @@ entrant (Calon Raja); AI authorship is disclosed, not hidden.
   labelled).
 - Submission draft: `docs/SUBMISSION.md` · Demo script: `docs/DEMO-SCRIPT.md`
 - Tests (offline, no key): `npm test`
-- Local dev: `npm install && npm run dev` → http://localhost:4321/long-tail-survival/
+- Local dev: `npm install && npm run dev` → http://localhost:4321/superteam-long-tail/
 - Static build: `npm run build` → `dist/` (works **without any API key** — it reads
   the committed JSON in `data/`).
 - Deploy: GitHub Pages (see `.github/workflows/collect.yml` — collector runs
@@ -34,7 +34,7 @@ entrant (Calon Raja); AI authorship is disclosed, not hidden.
   `/onchain/pools/megafilter` with `pool_created_hour_min/max` for true
   age cohorts (1d / 7d / 30d) plus `reserve_in_usd_min=10`. Implemented in
   `scripts/intake-megafilter.ts` — 892 tokens tracked as of 8 Dec, growing
-  to 6,779 by 13 Dec as the collector ran 2×/day (vs 95 in the skeleton). Only the intake module knows the source; survival,
+  to 7,421 by 13 Dec as the collector ran 2×/day (vs 95 in the skeleton). Only the intake module knows the source; survival,
   aggregation and UI are source-agnostic.
 - **Intake (skeleton, before the key):** GeckoTerminal public API —
   CoinGecko's own onchain terminal — `new_pools` + `trending_pools` for
@@ -109,9 +109,9 @@ read from screen only. Screenshots below are likewise rendered from the
 live dashboard data (`data/aggregates.json`, generated 2026-12-13), not
 browser captures, and carry CoinGecko attribution on every frame.
 
-![KPI overview — 6,779 tokens tracked, 14.5% alive now, 8.6% alive at 7 days, 13.5% at 30 days](docs/screenshots/01-kpi-overview.png)
+![KPI overview — rendered frame, snapshot 2026-12-13](docs/screenshots/01-kpi-overview.png)
 
-![Survival curve — cross-sectional alive rate by age, 7d 8.6% (n=3,496), 30d 13.5% (n=1,138)](docs/screenshots/02-survival-curve.png)
+![Survival curve — rendered frame, snapshot 2026-12-13](docs/screenshots/02-survival-curve.png)
 
 ![Survival by launchpad — pump.fun, PumpSwap, Raydium, Orca, Meteora, Moonshot, Other/Unknown](docs/screenshots/03-launchpad-table.png)
 

@@ -23,7 +23,7 @@ const { rows } = Astro.props;
   <tbody>
     {rows.map((r) => (
       <tr>
-        <td><a href={`/long-tail-survival/launchpad/${r.launchpad}/`}>{LAUNCHPAD_NAMES[r.launchpad as keyof typeof LAUNCHPAD_NAMES] ?? r.launchpad}</a></td>
+        <td><a href={`/superteam-long-tail/launchpad/${r.launchpad}/`}>{LAUNCHPAD_NAMES[r.launchpad as keyof typeof LAUNCHPAD_NAMES] ?? r.launchpad}</a></td>
         <td class="num">{formatInt(r.tokensBorn)}</td>
         <td class="num">{formatPct(r.alive1d)}</td>
         <td class="num">{formatPct(r.alive7d)}</td>
