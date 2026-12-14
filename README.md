@@ -11,6 +11,14 @@ entrant (Calon Raja); AI authorship is disclosed, not hidden.
 - **Live: https://calonrajaofficial.github.io/superteam-long-tail/**
   (6,779 tokens tracked, 14.5% alive, 85.5% dead-pool rate — snapshot 2026-12-13;
   collector refreshes 2×/day, so read current figures on the page).
+- **Degradation:** the dashboard makes no runtime API calls; it renders the
+  last committed JSON snapshot. If a collector run fails, figures stay at
+  that snapshot and the on-page "Updated" timestamp shows their age —
+  stale numbers are never labelled fresh. No mock data is used anywhere;
+  screenshots/demo are rendered from the dated live snapshot and labelled
+  as such. Without an API key the collector falls back to the
+  GeckoTerminal public intake (same onchain data, smaller sample,
+  labelled).
 - Submission draft: `docs/SUBMISSION.md` · Demo script: `docs/DEMO-SCRIPT.md`
 - Tests (offline, no key): `npm test`
 - Local dev: `npm install && npm run dev` → http://localhost:4321/long-tail-survival/
