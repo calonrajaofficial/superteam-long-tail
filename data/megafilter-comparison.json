@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:59:56.895Z",
+  "generatedAt": "2026-12-16T02:03:05.580Z",
   "method": {
     "cohorts": [
       {
@@ -30,21 +30,21 @@
     "note": "Alive/dead evaluated locally with the $1,000 headline threshold (src/lib/survival.ts). Sort is pool_created_at_desc within each 6h slice, so each slice's pages are its youngest pools — the slice width bounds that bias to 6h."
   },
   "skeletonBaseline": {
-    "generatedAt": "2026-12-14T19:03:07.070Z",
+    "generatedAt": "2026-12-15T01:00:40.830Z",
     "source": "CoinGecko Pro API (Analyst key)",
     "kpis": {
-      "tokensTracked": 8181,
-      "aliveNow": 0.13959173695147292,
-      "alive1d": 0.08666758964419216,
-      "alive7d": 0.08060453400503778,
-      "alive30d": 0.13299418604651161,
-      "deadRate": 0.860408263048527,
-      "medianDeathAgeDays": 7.250456701388889,
-      "snapshotsDays": 7,
-      "judgedNow": 8181,
-      "judged1d": 7223,
-      "judged7d": 4367,
-      "judged30d": 1376
+      "tokensTracked": 8652,
+      "aliveNow": 0.14031437817845585,
+      "alive1d": 0.08687664041994751,
+      "alive7d": 0.0791795324217027,
+      "alive30d": 0.12939521800281295,
+      "deadRate": 0.8596856218215442,
+      "medianDeathAgeDays": 7.00128667824074,
+      "snapshotsDays": 8,
+      "judgedNow": 8652,
+      "judged1d": 7620,
+      "judged7d": 4534,
+      "judged30d": 1422
     }
   },
   "passes": [
@@ -56,13 +56,13 @@
       "pagesFetched": 8,
       "rowsFetched": 160,
       "quoteRowsDropped": 0,
-      "distinctTokens": 159,
-      "aliveNow": 0.4088050314465409,
-      "aliveNowJudged": 159,
-      "aliveAtTarget": 0.3125,
-      "aliveAtTargetJudged": 80,
-      "ageHoursMin": 12.016359722222223,
-      "ageHoursMax": 30.03552638888889
+      "distinctTokens": 155,
+      "aliveNow": 0.3870967741935484,
+      "aliveNowJudged": 155,
+      "aliveAtTarget": 0.26666666666666666,
+      "aliveAtTargetJudged": 75,
+      "ageHoursMin": 12.002383333333333,
+      "ageHoursMax": 30.015438888888887
     },
     {
       "cohort": "1d",
@@ -70,15 +70,15 @@
       "pass": "control",
       "slices": 4,
       "pagesFetched": 4,
-      "rowsFetched": 12,
+      "rowsFetched": 8,
       "quoteRowsDropped": 0,
-      "distinctTokens": 10,
+      "distinctTokens": 8,
       "aliveNow": 1,
-      "aliveNowJudged": 10,
+      "aliveNowJudged": 8,
       "aliveAtTarget": 1,
-      "aliveAtTargetJudged": 4,
-      "ageHoursMin": 18.914415277777778,
-      "ageHoursMax": 30.010248611111113
+      "aliveAtTargetJudged": 2,
+      "ageHoursMin": 13.021827777777778,
+      "ageHoursMax": 28.85016111111111
     },
     {
       "cohort": "7d",
@@ -86,15 +86,15 @@
       "pass": "main",
       "slices": 8,
       "pagesFetched": 16,
-      "rowsFetched": 319,
-      "quoteRowsDropped": 1,
-      "distinctTokens": 317,
-      "aliveNow": 0.00946372239747634,
-      "aliveNowJudged": 317,
-      "aliveAtTarget": 0.01282051282051282,
-      "aliveAtTargetJudged": 156,
-      "ageHoursMin": 143.99941527777779,
-      "ageHoursMax": 186.27858194444445
+      "rowsFetched": 320,
+      "quoteRowsDropped": 0,
+      "distinctTokens": 319,
+      "aliveNow": 0.01567398119122257,
+      "aliveNowJudged": 319,
+      "aliveAtTarget": 0.01875,
+      "aliveAtTargetJudged": 160,
+      "ageHoursMin": 144.00155,
+      "ageHoursMax": 186.38655
     },
     {
       "cohort": "7d",
@@ -102,15 +102,15 @@
       "pass": "control",
       "slices": 8,
       "pagesFetched": 8,
-      "rowsFetched": 0,
+      "rowsFetched": 2,
       "quoteRowsDropped": 0,
-      "distinctTokens": 0,
-      "aliveNow": null,
-      "aliveNowJudged": 0,
+      "distinctTokens": 1,
+      "aliveNow": 1,
+      "aliveNowJudged": 1,
       "aliveAtTarget": null,
       "aliveAtTargetJudged": 0,
-      "ageHoursMin": null,
-      "ageHoursMax": null
+      "ageHoursMin": 157.88127222222224,
+      "ageHoursMax": 157.88127222222224
     },
     {
       "cohort": "30d",
@@ -120,13 +120,13 @@
       "pagesFetched": 16,
       "rowsFetched": 320,
       "quoteRowsDropped": 0,
-      "distinctTokens": 318,
-      "aliveNow": 0.11320754716981132,
-      "aliveNowJudged": 318,
-      "aliveAtTarget": 0.0880503144654088,
-      "aliveAtTargetJudged": 159,
-      "ageHoursMin": 696.0077486111111,
-      "ageHoursMax": 740.9116375
+      "distinctTokens": 317,
+      "aliveNow": 0.10410094637223975,
+      "aliveNowJudged": 317,
+      "aliveAtTarget": 0.10191082802547771,
+      "aliveAtTargetJudged": 157,
+      "ageHoursMin": 696.0193277777778,
+      "ageHoursMax": 741.5734944444445
     },
     {
       "cohort": "30d",
@@ -146,10 +146,10 @@
     }
   ],
   "merge": {
-    "distinctTokensFetched": 804,
-    "added": 471,
-    "originReplaced": 2,
-    "registryTotal": 8652,
-    "snapshotRowsToday": 798
+    "distinctTokensFetched": 799,
+    "added": 733,
+    "originReplaced": 0,
+    "registryTotal": 9385,
+    "snapshotRowsToday": 795
   }
 }
