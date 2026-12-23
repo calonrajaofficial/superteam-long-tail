@@ -1,15 +1,15 @@
 {
   "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
   "poolAddress": "Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
-  "fetchedAt": "2026-12-23T13:23:25.679Z",
+  "fetchedAt": "2026-12-23T22:43:28.140Z",
   "candles": [
     [
       1797984000,
       0.06571800545100351,
       0.0666258780586211,
       0.06316589385498582,
-      0.06524006070156002,
-      181843.2248375261
+      0.0658035736069838,
+      308625.85864352004
     ],
     [
       1797897600,
