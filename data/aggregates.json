@@ -1,117 +1,117 @@
 {
-  "generatedAt": "2026-12-28T15:54:42.635Z",
+  "generatedAt": "2026-12-29T01:37:31.770Z",
   "source": "CoinGecko Pro API (Analyst key)",
   "sourceDetail": "Cohorts via megafilter; status refreshed from pool detail.",
   "citations": [
     {
       "metric": "tokensTracked",
-      "value": 25617,
+      "value": 26287,
       "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter",
-      "observedAt": "2026-12-28T15:54:42.635Z"
+      "observedAt": "2026-12-29T01:37:31.770Z"
     },
     {
       "metric": "aliveNow",
-      "value": 0.12124760900964203,
+      "value": 0.12222771712253205,
       "endpoint": "computed from data/snapshots/*.json (reserve_in_usd, volume_usd.h24, transactions.h24, base_token_price_usd)",
-      "observedAt": "2026-12-28T15:54:42.635Z"
+      "observedAt": "2026-12-29T01:37:31.770Z"
     },
     {
       "metric": "deadRate",
-      "value": 0.878752390990358,
+      "value": 0.877772282877468,
       "endpoint": "computed from data/snapshots/*.json (same fields as aliveNow)",
-      "observedAt": "2026-12-28T15:54:42.635Z"
+      "observedAt": "2026-12-29T01:37:31.770Z"
     }
   ],
   "kpis": {
-    "tokensTracked": 25617,
-    "aliveNow": 0.12124760900964203,
-    "alive1d": 0.07543621813093103,
-    "alive7d": 0.06986329600879303,
-    "alive30d": 0.13159454653230587,
-    "deadRate": 0.878752390990358,
-    "medianDeathAgeDays": 7.254449155092593,
-    "snapshotsDays": 21,
-    "judgedNow": 25617,
-    "judged1d": 22867,
-    "judged7d": 14557,
-    "judged30d": 5061
+    "tokensTracked": 26287,
+    "aliveNow": 0.12222771712253205,
+    "alive1d": 0.07622458114848446,
+    "alive7d": 0.07135671651800685,
+    "alive30d": 0.13324386503067484,
+    "deadRate": 0.877772282877468,
+    "medianDeathAgeDays": 7.25424259837963,
+    "snapshotsDays": 22,
+    "judgedNow": 26287,
+    "judged1d": 23457,
+    "judged7d": 14911,
+    "judged30d": 5216
   },
   "sensitivity": [
     {
       "reserveMinUsd": 100,
-      "aliveRate": 0.15930827185072413,
-      "judged": 25617
+      "aliveRate": 0.1602693346521094,
+      "judged": 26287
     },
     {
       "reserveMinUsd": 1000,
-      "aliveRate": 0.12124760900964203,
-      "judged": 25617
+      "aliveRate": 0.12222771712253205,
+      "judged": 26287
     },
     {
       "reserveMinUsd": 5000,
-      "aliveRate": 0.023304836631924113,
-      "judged": 25617
+      "aliveRate": 0.0233575531631605,
+      "judged": 26287
     }
   ],
   "launchpads": [
     {
       "launchpad": "pump.fun",
-      "tokensBorn": 20937,
-      "alive1d": 0.05107030316201239,
-      "alive7d": 0.03207244599566079,
-      "alive30d": 0.07293868921775898,
-      "deadRate": 0.897788603906959,
-      "medianReserveUsd": 1325.1656,
+      "tokensBorn": 21465,
+      "alive1d": 0.05096250729172191,
+      "alive7d": 0.031864782488223886,
+      "alive30d": 0.07312049433573635,
+      "deadRate": 0.897414395527603,
+      "medianReserveUsd": 1327.6082,
       "medianVolumeUsdH24": 0
     },
     {
       "launchpad": "pumpswap",
-      "tokensBorn": 2625,
-      "alive1d": 0.17801672640382318,
-      "alive7d": 0.16779374471682165,
-      "alive30d": 0.199854121079504,
-      "deadRate": 0.7904761904761904,
-      "medianReserveUsd": 1415.8291,
+      "tokensBorn": 2713,
+      "alive1d": 0.18276260100038477,
+      "alive7d": 0.1739307535641548,
+      "alive30d": 0.20168067226890757,
+      "deadRate": 0.7869517139697751,
+      "medianReserveUsd": 1414.0235,
       "medianVolumeUsdH24": 0
     },
     {
       "launchpad": "other",
-      "tokensBorn": 1390,
-      "alive1d": 0.11485451761102604,
-      "alive7d": 0.10039761431411531,
-      "alive30d": 0.12404580152671756,
-      "deadRate": 0.8460431654676259,
-      "medianReserveUsd": 1746.3314,
+      "tokensBorn": 1424,
+      "alive1d": 0.11667913238593867,
+      "alive7d": 0.10214007782101167,
+      "alive30d": 0.12710280373831775,
+      "deadRate": 0.8433988764044944,
+      "medianReserveUsd": 1750.12895,
       "medianVolumeUsdH24": 0
     },
     {
       "launchpad": "raydium",
-      "tokensBorn": 439,
-      "alive1d": 0.37236533957845436,
-      "alive7d": 0.3888888888888889,
-      "alive30d": 0.4380165289256198,
-      "deadRate": 0.6150341685649203,
-      "medianReserveUsd": 12429.5961,
-      "medianVolumeUsdH24": 4.7482483271
+      "tokensBorn": 449,
+      "alive1d": 0.37528604118993136,
+      "alive7d": 0.3925925925925926,
+      "alive30d": 0.444,
+      "deadRate": 0.6124721603563474,
+      "medianReserveUsd": 12329.7319,
+      "medianVolumeUsdH24": 4.9155553115
     },
     {
       "launchpad": "orca",
-      "tokensBorn": 114,
-      "alive1d": 0.10810810810810811,
-      "alive7d": 0.08602150537634409,
+      "tokensBorn": 117,
+      "alive1d": 0.10526315789473684,
+      "alive7d": 0.08421052631578947,
       "alive30d": 0.10256410256410256,
-      "deadRate": 0.8771929824561403,
-      "medianReserveUsd": 2162.94845,
+      "deadRate": 0.8803418803418803,
+      "medianReserveUsd": 2127.4921,
       "medianVolumeUsdH24": 0
     },
     {
       "launchpad": "meteora",
-      "tokensBorn": 83,
-      "alive1d": 0.21518987341772153,
-      "alive7d": 0.2361111111111111,
-      "alive30d": 0.2777777777777778,
-      "deadRate": 0.7710843373493976,
-      "medianReserveUsd": 407.1134,
+      "tokensBorn": 90,
+      "alive1d": 0.23255813953488372,
+      "alive7d": 0.2564102564102564,
+      "alive30d": 0.28205128205128205,
+      "deadRate": 0.7555555555555555,
+      "medianReserveUsd": 416.5247,
       "medianVolumeUsdH24": 0
     },
     {
@@ -220,9 +220,9 @@
     {
       "cohortDate": "2026-11-09",
       "tokensBorn": 322,
-      "alive1d": 0.13664596273291926,
-      "alive7d": 0.13664596273291926,
-      "alive30d": 0.1171875
+      "alive1d": 0.13043478260869565,
+      "alive7d": 0.13043478260869565,
+      "alive30d": 0.11643835616438356
     },
     {
       "cohortDate": "2026-11-10",
@@ -352,23 +352,23 @@
     },
     {
       "cohortDate": "2026-11-28",
-      "tokensBorn": 218,
-      "alive1d": 0.22477064220183487,
-      "alive7d": 0.22477064220183487,
-      "alive30d": 0.25663716814159293
+      "tokensBorn": 271,
+      "alive1d": 0.2029520295202952,
+      "alive7d": 0.2029520295202952,
+      "alive30d": 0.22549019607843138
     },
     {
       "cohortDate": "2026-11-29",
-      "tokensBorn": 115,
-      "alive1d": 0.1391304347826087,
-      "alive7d": 0.1391304347826087,
-      "alive30d": null
+      "tokensBorn": 226,
+      "alive1d": 0.2168141592920354,
+      "alive7d": 0.2168141592920354,
+      "alive30d": 0.2857142857142857
     },
     {
       "cohortDate": "2026-11-30",
-      "tokensBorn": 208,
-      "alive1d": 0.009615384615384616,
-      "alive7d": 0.009615384615384616,
+      "tokensBorn": 236,
+      "alive1d": 0.029661016949152543,
+      "alive7d": 0.029661016949152543,
       "alive30d": null
     },
     {
@@ -396,7 +396,7 @@
       "cohortDate": "2026-12-04",
       "tokensBorn": 319,
       "alive1d": 0.01567398119122257,
-      "alive7d": 0.02531645569620253,
+      "alive7d": 0.031446540880503145,
       "alive30d": null
     },
     {
@@ -417,7 +417,7 @@
       "cohortDate": "2026-12-07",
       "tokensBorn": 959,
       "alive1d": 0.009384775808133473,
-      "alive7d": 0.007874015748031496,
+      "alive7d": 0.009433962264150943,
       "alive30d": null
     },
     {
@@ -513,22 +513,22 @@
     },
     {
       "cohortDate": "2026-12-21",
-      "tokensBorn": 793,
-      "alive1d": 0.09921259842519685,
-      "alive7d": 0,
+      "tokensBorn": 913,
+      "alive1d": 0.08741721854304636,
+      "alive7d": 0.012711864406779662,
       "alive30d": null
     },
     {
       "cohortDate": "2026-12-22",
-      "tokensBorn": 438,
-      "alive1d": 0.16129032258064516,
-      "alive7d": null,
+      "tokensBorn": 597,
+      "alive1d": 0.10273972602739725,
+      "alive7d": 0,
       "alive30d": null
     },
     {
       "cohortDate": "2026-12-23",
-      "tokensBorn": 321,
-      "alive1d": 0.2,
+      "tokensBorn": 361,
+      "alive1d": 0.16,
       "alive7d": null,
       "alive30d": null
     },
@@ -555,15 +555,15 @@
     },
     {
       "cohortDate": "2026-12-27",
-      "tokensBorn": 239,
-      "alive1d": 0.1125,
+      "tokensBorn": 278,
+      "alive1d": 0.07563025210084033,
       "alive7d": null,
       "alive30d": null
     },
     {
       "cohortDate": "2026-12-28",
-      "tokensBorn": 40,
-      "alive1d": null,
+      "tokensBorn": 160,
+      "alive1d": 0.45,
       "alive7d": null,
       "alive30d": null
     }
@@ -572,65 +572,65 @@
     "crossSectional": [
       {
         "ageDays": 0,
-        "aliveRate": 0.12124760900964203,
-        "judged": 25617
+        "aliveRate": 0.12222771712253205,
+        "judged": 26287
       },
       {
         "ageDays": 1,
-        "aliveRate": 0.07543621813093103,
-        "judged": 22867
+        "aliveRate": 0.07622458114848446,
+        "judged": 23457
       },
       {
         "ageDays": 2,
-        "aliveRate": 0.052028568594385476,
-        "judged": 20162
+        "aliveRate": 0.05291926667634112,
+        "judged": 20673
       },
       {
         "ageDays": 3,
-        "aliveRate": 0.05200476379515681,
-        "judged": 20152
+        "aliveRate": 0.052942315137437086,
+        "judged": 20664
       },
       {
         "ageDays": 5,
-        "aliveRate": 0.0520403598588399,
-        "judged": 20119
+        "aliveRate": 0.05302442807289647,
+        "judged": 20632
       },
       {
         "ageDays": 7,
-        "aliveRate": 0.06986329600879303,
-        "judged": 14557
+        "aliveRate": 0.07135671651800685,
+        "judged": 14911
       },
       {
         "ageDays": 10,
-        "aliveRate": 0.10005479452054794,
-        "judged": 9125
+        "aliveRate": 0.10267138719021564,
+        "judged": 9321
       },
       {
         "ageDays": 14,
-        "aliveRate": 0.10497237569060773,
-        "judged": 8688
+        "aliveRate": 0.10760918505177848,
+        "judged": 8884
       },
       {
         "ageDays": 21,
-        "aliveRate": 0.11858638743455498,
-        "judged": 7640
+        "aliveRate": 0.12123532414497193,
+        "judged": 7836
       },
       {
         "ageDays": 30,
-        "aliveRate": 0.13159454653230587,
-        "judged": 5061
+        "aliveRate": 0.13324386503067484,
+        "judged": 5216
       }
     ],
     "longitudinal": [
       {
         "ageDays": 0,
-        "aliveRate": 0.5121065375302664,
-        "judged": 3304
+        "aliveRate": 0.5130023640661938,
+        "judged": 3384
       },
       {
         "ageDays": 1,
-        "aliveRate": 0.25687779910428665,
-        "judged": 3126
+        "aliveRate": 0.2561622464898596,
+        "judged": 3205
       },
       {
         "ageDays": 2,
@@ -649,8 +649,8 @@
       },
       {
         "ageDays": 7,
-        "aliveRate": 0.020200361307275413,
-        "judged": 6089
+        "aliveRate": 0.020163226116178587,
+        "judged": 6249
       },
       {
         "ageDays": 10,
@@ -669,11 +669,11 @@
       },
       {
         "ageDays": 30,
-        "aliveRate": 0.13359528487229863,
-        "judged": 5090
+        "aliveRate": 0.136484940907358,
+        "judged": 5246
       }
     ],
-    "longitudinalNote": "Snapshot rows span ages 0–30d, but our own snapshots cover only 21 day(s) since 2026-12-08 — tokens entered the registry at different ages, so this is not yet a birth-to-30d follow-up of one cohort. The 30d headline is cross-sectional until snapshots span 30 days."
+    "longitudinalNote": "Snapshot rows span ages 0–30d, but our own snapshots cover only 22 day(s) since 2026-12-08 — tokens entered the registry at different ages, so this is not yet a birth-to-30d follow-up of one cohort. The 30d headline is cross-sectional until snapshots span 30 days."
   },
   "freshDeaths": [
     {
@@ -743,9 +743,9 @@
       "symbol": "AVA",
       "name": "Ava AI",
       "launchpad": "raydium",
-      "ageDays": 755,
-      "reserveInUsd": 945903.0159,
-      "volumeUsdH24": 801985.250579114,
+      "ageDays": 775,
+      "reserveInUsd": 838396.0335,
+      "volumeUsdH24": 64269.966738734,
       "poolAddress": "GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k"
     },
     {
@@ -753,9 +753,9 @@
       "symbol": "Pois",
       "name": "Pois",
       "launchpad": "pumpswap",
-      "ageDays": 439,
-      "reserveInUsd": 114021.2431,
-      "volumeUsdH24": 422320.950074436,
+      "ageDays": 459,
+      "reserveInUsd": 30842.2987,
+      "volumeUsdH24": 46511.4675482903,
       "poolAddress": "3qCiZdvg6GeU9jr3f57het9FDVuKej4zv5ZeJhmDmpXL"
     },
     {

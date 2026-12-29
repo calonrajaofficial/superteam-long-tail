@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:53:58.017Z",
+  "generatedAt": "2026-12-29T01:36:45.632Z",
   "method": {
     "cohorts": [
       {
@@ -30,21 +30,21 @@
     "note": "Alive/dead evaluated locally with the $1,000 headline threshold (src/lib/survival.ts). Sort is pool_created_at_desc within each 6h slice, so each slice's pages are its youngest pools — the slice width bounds that bias to 6h."
   },
   "skeletonBaseline": {
-    "generatedAt": "2026-12-27T21:59:03.909Z",
+    "generatedAt": "2026-12-28T15:54:42.635Z",
     "source": "CoinGecko Pro API (Analyst key)",
     "kpis": {
-      "tokensTracked": 25006,
-      "aliveNow": 0.12145085179556907,
-      "alive1d": 0.07619985673352435,
-      "alive7d": 0.07037712042618814,
-      "alive30d": 0.13031914893617022,
-      "deadRate": 0.878549148204431,
-      "medianDeathAgeDays": 7.254820949074074,
-      "snapshotsDays": 20,
-      "judgedNow": 25006,
-      "judged1d": 22336,
-      "judged7d": 14266,
-      "judged30d": 4888
+      "tokensTracked": 25617,
+      "aliveNow": 0.12124760900964203,
+      "alive1d": 0.07543621813093103,
+      "alive7d": 0.06986329600879303,
+      "alive30d": 0.13159454653230587,
+      "deadRate": 0.878752390990358,
+      "medianDeathAgeDays": 7.254449155092593,
+      "snapshotsDays": 21,
+      "judgedNow": 25617,
+      "judged1d": 22867,
+      "judged7d": 14557,
+      "judged30d": 5061
     }
   },
   "passes": [
@@ -57,12 +57,12 @@
       "rowsFetched": 160,
       "quoteRowsDropped": 0,
       "distinctTokens": 160,
-      "aliveNow": 0.34375,
+      "aliveNow": 0.3875,
       "aliveNowJudged": 160,
-      "aliveAtTarget": 0.1125,
+      "aliveAtTarget": 0.225,
       "aliveAtTargetJudged": 80,
-      "ageHoursMin": 12.016949166666667,
-      "ageHoursMax": 30.02139361111111
+      "ageHoursMin": 12.012675555555555,
+      "ageHoursMax": 30.02684222222222
     },
     {
       "cohort": "1d",
@@ -70,15 +70,15 @@
       "pass": "control",
       "slices": 4,
       "pagesFetched": 4,
-      "rowsFetched": 1,
+      "rowsFetched": 0,
       "quoteRowsDropped": 0,
-      "distinctTokens": 1,
-      "aliveNow": 1,
-      "aliveNowJudged": 1,
+      "distinctTokens": 0,
+      "aliveNow": null,
+      "aliveNowJudged": 0,
       "aliveAtTarget": null,
       "aliveAtTargetJudged": 0,
-      "ageHoursMin": 22.54056027777778,
-      "ageHoursMax": 22.54056027777778
+      "ageHoursMin": null,
+      "ageHoursMax": null
     },
     {
       "cohort": "7d",
@@ -88,13 +88,13 @@
       "pagesFetched": 16,
       "rowsFetched": 320,
       "quoteRowsDropped": 0,
-      "distinctTokens": 317,
-      "aliveNow": 0.006309148264984227,
-      "aliveNowJudged": 317,
-      "aliveAtTarget": 0.006369426751592357,
-      "aliveAtTargetJudged": 157,
-      "ageHoursMin": 144.00000472222223,
-      "ageHoursMax": 186.12000472222223
+      "distinctTokens": 320,
+      "aliveNow": 0.009375,
+      "aliveNowJudged": 320,
+      "aliveAtTarget": 0.01875,
+      "aliveAtTargetJudged": 160,
+      "ageHoursMin": 144.01295333333334,
+      "ageHoursMax": 186.27184222222223
     },
     {
       "cohort": "7d",
@@ -120,13 +120,13 @@
       "pagesFetched": 16,
       "rowsFetched": 320,
       "quoteRowsDropped": 0,
-      "distinctTokens": 314,
-      "aliveNow": 0.16878980891719744,
-      "aliveNowJudged": 314,
-      "aliveAtTarget": 0.20382165605095542,
-      "aliveAtTargetJudged": 157,
-      "ageHoursMin": 696.0305602777778,
-      "ageHoursMax": 740.4922269444445
+      "distinctTokens": 317,
+      "aliveNow": 0.23974763406940064,
+      "aliveNowJudged": 317,
+      "aliveAtTarget": 0.23270440251572327,
+      "aliveAtTargetJudged": 159,
+      "ageHoursMin": 696.0323977777778,
+      "ageHoursMax": 742.4273977777777
     },
     {
       "cohort": "30d",
@@ -146,10 +146,10 @@
     }
   ],
   "merge": {
-    "distinctTokensFetched": 792,
-    "added": 611,
-    "originReplaced": 0,
-    "registryTotal": 25617,
-    "snapshotRowsToday": 771
+    "distinctTokensFetched": 797,
+    "added": 670,
+    "originReplaced": 1,
+    "registryTotal": 26287,
+    "snapshotRowsToday": 786
   }
 }
