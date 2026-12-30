@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-30T13:52:01.416Z",
-  "finishedAt": "2026-12-30T13:53:47.250Z",
+  "startedAt": "2026-12-30T23:24:18.059Z",
+  "finishedAt": "2026-12-30T23:25:57.664Z",
   "outcome": "ok",
   "missingRules": [
     "Missing/null fields are never imputed: rates over an empty judged set are null, not 0.",
@@ -14,40 +14,40 @@
       "endpoint": "GET /api/v3/onchain/pools/megafilter",
       "status": "ok",
       "detail": "",
-      "startedAt": "2026-12-30T13:52:01.417Z",
-      "finishedAt": "2026-12-30T13:52:24.488Z"
+      "startedAt": "2026-12-30T23:24:18.060Z",
+      "finishedAt": "2026-12-30T23:24:38.611Z"
     },
     {
       "step": "refresh",
       "endpoint": "GET pool detail",
       "status": "ok",
       "detail": "",
-      "startedAt": "2026-12-30T13:52:24.488Z",
-      "finishedAt": "2026-12-30T13:52:46.304Z"
+      "startedAt": "2026-12-30T23:24:38.611Z",
+      "finishedAt": "2026-12-30T23:25:02.159Z"
     },
     {
       "step": "aggregate",
       "endpoint": "offline: data/snapshots -> data/aggregates.json",
       "status": "ok",
       "detail": "",
-      "startedAt": "2026-12-30T13:52:46.304Z",
-      "finishedAt": "2026-12-30T13:52:46.562Z"
+      "startedAt": "2026-12-30T23:25:02.159Z",
+      "finishedAt": "2026-12-30T23:25:02.365Z"
     },
     {
       "step": "enrich",
       "endpoint": "GET token info",
       "status": "ok",
       "detail": "",
-      "startedAt": "2026-12-30T13:52:46.562Z",
-      "finishedAt": "2026-12-30T13:53:46.121Z"
+      "startedAt": "2026-12-30T23:25:02.365Z",
+      "finishedAt": "2026-12-30T23:25:56.711Z"
     },
     {
       "step": "candles",
       "endpoint": "GET OHLCV",
       "status": "ok",
       "detail": "",
-      "startedAt": "2026-12-30T13:53:46.121Z",
-      "finishedAt": "2026-12-30T13:53:47.250Z"
+      "startedAt": "2026-12-30T23:25:56.711Z",
+      "finishedAt": "2026-12-30T23:25:57.664Z"
     }
   ]
 }
